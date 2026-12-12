@@ -30,8 +30,8 @@ button,input,select,textarea{font-family:inherit}
 .ob-btn:hover{transform:translateY(-3px)}
 .ob-info{background:linear-gradient(135deg,rgba(245,158,11,.1),rgba(217,119,6,.1));border:2px solid var(--accent);border-radius:14px;padding:12px 14px;margin-bottom:18px;font-size:12.5px;line-height:1.7}
 
-/* GRADE SELECTOR - COLORED CARDS */
-.grade-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+/* GRADE GRID */
+.grade-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:5px}
 .grade-card{padding:16px 12px;border-radius:16px;cursor:pointer;transition:all .25s;border:3px solid transparent;color:#fff;text-align:center;position:relative;overflow:hidden;min-height:88px;display:flex;flex-direction:column;justify-content:center;align-items:center}
 .grade-card:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 12px 30px rgba(0,0,0,.25)}
 .grade-card.selected{border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.4),0 12px 30px rgba(0,0,0,.3);transform:scale(1.03)}
@@ -199,9 +199,7 @@ body.dark .stat-icon.purple{background:rgba(139,92,246,.2)}
 .option-row input{flex:1;padding:8px 10px;border:1.5px solid var(--border);border-radius:6px;font-size:12px;background:var(--card);color:var(--text)}
 .option-row input:focus{outline:none;border-color:var(--primary)}
 .option-row .correct-radio{width:18px;height:18px;cursor:pointer;flex-shrink:0;accent-color:var(--success)}
-.option-row .correct-label{font-size:10px;color:var(--text-light);font-weight:700;min-width:22px;text-align:center}
 .exam-card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;transition:all .2s}
-.exam-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
 .exam-card-info{flex:1}
 .exam-card-info h4{font-size:15px;font-weight:800;margin-bottom:4px}
 .exam-card-info p{font-size:12px;color:var(--text-light)}
@@ -209,17 +207,11 @@ body.dark .stat-icon.purple{background:rgba(139,92,246,.2)}
 .icon-btn{width:38px;height:38px;border-radius:10px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .2s}
 .icon-btn.primary{background:linear-gradient(135deg,var(--primary),var(--pink));color:#fff}
 .icon-btn.danger{background:rgba(239,68,68,.1);color:var(--danger)}
-.icon-btn:hover{transform:scale(1.1)}
-
-/* EXAM TAKING MODAL */
-.exam-take{background:var(--card);border-radius:16px;padding:20px;margin-bottom:14px;border:2px solid var(--primary)}
 .exam-take .question-block{margin-bottom:20px}
 .exam-take .question-block h4{font-size:15px;font-weight:800;margin-bottom:12px;line-height:1.6}
 .exam-take .answer-btn{width:100%;padding:12px 16px;margin-bottom:8px;background:var(--bg);border:2px solid var(--border);border-radius:12px;text-align:right;font-size:13px;font-weight:600;cursor:pointer;color:var(--text);transition:all .2s}
 .exam-take .answer-btn:hover{border-color:var(--primary);background:rgba(99,102,241,.05)}
 .exam-take .answer-btn.selected{background:linear-gradient(135deg,var(--primary),var(--pink));color:#fff;border-color:var(--primary)}
-.exam-take .answer-btn.correct{background:linear-gradient(135deg,#10b981,#059669);color:#fff;border-color:var(--success)}
-.exam-take .answer-btn.wrong{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;border-color:var(--danger)}
 .exam-result-card{background:linear-gradient(135deg,#10b981,#059669);color:#fff;padding:28px;border-radius:20px;text-align:center;margin-bottom:16px}
 .exam-result-card h2{font-size:44px;font-weight:900;margin-bottom:8px}
 .exam-result-card p{font-size:15px;opacity:.95}
@@ -276,7 +268,7 @@ body.dark .stat-icon.purple{background:rgba(139,92,246,.2)}
 .nofap-btn.danger{background:transparent;color:var(--danger);border:2px solid var(--danger)}
 .nofap-btn:disabled{opacity:.5;cursor:not-allowed}
 
-/* TITLES & SHIELDS */
+/* SHIELDS */
 .titles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
 .title-card{padding:16px;background:var(--card);border-radius:16px;border:2px solid var(--border);text-align:center}
 .title-card.current{border-color:var(--accent);background:linear-gradient(135deg,rgba(245,158,11,.1),rgba(217,119,6,.1))}
@@ -452,19 +444,15 @@ body.dark .stat-icon.purple{background:rgba(139,92,246,.2)}
     <div class="ob-content">
         <div class="ob-logo">📚</div>
         <div class="ob-title">مذاكر PRO</div>
-        <div class="ob-subtitle">رفيقك في رحلة التفوق — أدخل بياناتك عشان نخصص تجربتك</div>
-        <div class="ob-info">💡 سيتم تخصيص عدد مواد التقويم تلقائياً حسب صفك الدراسي</div>
-        <div class="ob-field">
-            <label>👤 الاسم الكامل</label>
-            <input type="text" id="obName" placeholder="اكتب اسمك" maxlength="50">
-        </div>
-        <div class="ob-field">
-            <label>📱 رقم الهاتف (واتساب)</label>
-            <input type="tel" id="obPhone" placeholder="01xxxxxxxxx" maxlength="15">
-        </div>
+        <div class="ob-subtitle">رفيقك في رحلة التفوق</div>
+        <div class="ob-info">💡 سيتم تخصيص عدد مواد التقويم تلقائياً حسب صفك</div>
+        <div class="ob-field"><label>👤 الاسم الكامل</label><input type="text" id="obName" placeholder="اكتب اسمك" maxlength="50" autocomplete="off"></div>
+        <div class="ob-field"><label>📱 رقم الهاتف</label><input type="tel" id="obPhone" placeholder="01xxxxxxxxx" maxlength="15" autocomplete="off"></div>
         <div class="ob-field">
             <label>🎓 الصف الدراسي</label>
-            <div class="grade-grid" id="gradeGrid"></div>
+            <div class="grade-grid" id="gradeGrid">
+                <!-- سيتم وضع الكروت هنا عبر الجافاسكريبت -->
+            </div>
         </div>
         <div class="ob-field">
             <label>🌍 الدولة</label>
@@ -527,10 +515,7 @@ body.dark .stat-icon.purple{background:rgba(139,92,246,.2)}
             <button class="nav-item" data-view="settings">⚙️ <span>الإعدادات</span></button>
         </nav>
         <div class="sidebar-footer">
-            <div class="level-badge">
-                <div class="level-circle" id="levelCircle">1</div>
-                <div><div class="level-name">المستوى <span id="levelNum">1</span></div><div class="level-xp"><span id="levelXp">0</span> / 100 XP</div></div>
-            </div>
+            <div class="level-badge"><div class="level-circle" id="levelCircle">1</div><div><div class="level-name">المستوى <span id="levelNum">1</span></div><div class="level-xp"><span id="levelXp">0</span> / 100 XP</div></div></div>
             <div class="xp-bar"><div class="xp-fill" id="xpFill" style="width:0%"></div></div>
         </div>
     </aside>
@@ -538,13 +523,7 @@ body.dark .stat-icon.purple{background:rgba(139,92,246,.2)}
     <main class="main">
         <section class="view active" id="view-dashboard">
             <div class="profile-card" id="profileCard"></div>
-            <div class="greeting-card">
-                <div class="greeting-content">
-                    <h2 id="greeting">أهلاً بك 👋</h2>
-                    <p>كل دقيقة مذاكرة تقربك من حلمك!</p>
-                    <div class="quote-box"><span style="font-size:22px">💡</span><span id="dailyQuote">...</span></div>
-                </div>
-            </div>
+            <div class="greeting-card"><div class="greeting-content"><h2 id="greeting">أهلاً بك 👋</h2><p>كل دقيقة مذاكرة تقربك من حلمك!</p><div class="quote-box"><span style="font-size:22px">💡</span><span id="dailyQuote">...</span></div></div></div>
             <div class="stats-grid">
                 <div class="stat-card"><div class="stat-icon blue">⏱️</div><div class="stat-info"><h3 id="statTodayMin">0</h3><p>دقيقة اليوم</p></div></div>
                 <div class="stat-card"><div class="stat-icon orange">🔥</div><div class="stat-info"><h3 id="statStreak">0</h3><p>يوم متتالي</p></div></div>
@@ -560,27 +539,13 @@ body.dark .stat-icon.purple{background:rgba(139,92,246,.2)}
         <section class="view" id="view-challenges">
             <div class="page-header"><h2>🏆 التحديات اليومية</h2><p>تحدي جديد كل يوم — 200 تحدي</p></div>
             <div class="today-challenge" id="todayChallenge"></div>
-            <div class="challenges-progress">
-                <div class="progress-icon">📊</div>
-                <div class="progress-info">
-                    <h4>تقدمك</h4>
-                    <p>أكملت <strong id="completedCount">0</strong> من 200 تحدي</p>
-                    <div class="progress-bar"><div class="progress-fill" id="challengesProgressBar" style="width:0%"></div></div>
-                </div>
-            </div>
-            <div class="card">
-                <div class="section-head"><h3>📅 آخر 7 أيام + القادم</h3></div>
-                <div class="challenges-list" id="challengesList"></div>
-            </div>
+            <div class="challenges-progress"><div class="progress-icon">📊</div><div class="progress-info"><h4>تقدمك</h4><p>أكملت <strong id="completedCount">0</strong> من 200 تحدي</p><div class="progress-bar"><div class="progress-fill" id="challengesProgressBar" style="width:0%"></div></div></div></div>
+            <div class="card"><div class="section-head"><h3>📅 آخر 7 أيام + القادم</h3></div><div class="challenges-list" id="challengesList"></div></div>
         </section>
 
         <section class="view" id="view-nofap">
             <div class="page-header"><h2>🛡️ تحدي العفة</h2><p>امتنع 7 أيام كاملة</p></div>
-            <div class="nofap-hero">
-                <h2>🛡️ تحدّي النقاء</h2>
-                <p>الامتناع عن العادة السرية لمدة 7 أيام متتالية<br>لتقوية إرادتك وتطهير نفسك</p>
-                <div class="nofap-warning">⚠️ <strong>تنبيه:</strong> إذا انتكست لا تحزن — أعد المحاولة! الفوز الحقيقي هو ألا تتوقف عن المحاولة.</div>
-            </div>
+            <div class="nofap-hero"><h2>🛡️ تحدّي النقاء</h2><p>الامتناع عن العادة السرية لمدة 7 أيام<br>لتقوية إرادتك وتطهير نفسك</p><div class="nofap-warning">⚠️ إذا انتكست لا تحزن — أعد المحاولة!</div></div>
             <div class="nofap-tracker" id="nofapTracker"></div>
         </section>
 
@@ -592,25 +557,17 @@ body.dark .stat-icon.purple{background:rgba(139,92,246,.2)}
         </section>
 
         <section class="view" id="view-exams">
-            <div class="page-header"><h2>📸 الامتحانات</h2><p>صوّر صفحة الدرس وسنستخرج النص لعمل امتحان</p></div>
-            <div class="exams-hero">
-                <h2>📸 من صورة إلى امتحان</h2>
-                <p>صوّر صفحة من كتابك، وسنستخرج النص<br>لتقوم بإنشاء أسئلة امتحان</p>
+            <div class="page-header"><h2>📸 الامتحانات</h2><p>صوّر صفحة الدرس وسنستخرج النص</p></div>
+            <div class="exams-hero"><h2>📸 من صورة إلى امتحان</h2><p>صوّر صفحة من كتابك، وسنستخرج النص<br>لتقوم بإنشاء أسئلة امتحان (PRO فقط)</p></div>
+            <div class="exam-upload-card" onclick="document.getElementById('examPhotoInput').click()">
+                <div class="upload-icon">📷</div>
+                <h3>اضغط لتصوير أو اختيار صورة</h3>
+                <p>صوّر صفحة الدرس بوضوح</p>
             </div>
-            <div id="examMainView">
-                <div class="exam-upload-card" onclick="document.getElementById('examPhotoInput').click()">
-                    <div class="upload-icon">📷</div>
-                    <h3>اضغط هنا لتصوير أو اختيار صورة</h3>
-                    <p>صوّر صفحة الدرس من كتابك بوضوح</p>
-                </div>
-                <input type="file" id="examPhotoInput" accept="image/*" capture="environment" style="display:none" onchange="handleExamPhoto(event)">
-                <div class="exam-progress" id="examProgress">
-                    <div class="progress-label"><span>⏳ جاري استخراج النص...</span><span id="examProgressPct">0%</span></div>
-                    <div class="progress-bar-outer"><div class="progress-bar-inner" id="examProgressBar"></div></div>
-                </div>
-                <div id="examCreatorArea"></div>
-                <div id="examListArea"></div>
-            </div>
+            <input type="file" id="examPhotoInput" accept="image/*" capture="environment" style="display:none" onchange="handleExamPhoto(event)">
+            <div class="exam-progress" id="examProgress"><div class="progress-label"><span>⏳ جاري استخراج النص...</span><span id="examProgressPct">0%</span></div><div class="progress-bar-outer"><div class="progress-bar-inner" id="examProgressBar"></div></div></div>
+            <div id="examCreatorArea"></div>
+            <div id="examListArea"></div>
         </section>
 
         <section class="view" id="view-timer">
@@ -660,17 +617,10 @@ body.dark .stat-icon.purple{background:rgba(139,92,246,.2)}
         <section class="view" id="view-calendar">
             <div class="page-header"><h2>📅 التقويم الذكي</h2><p>يُضبط تلقائياً حسب صفك</p></div>
             <div class="calendar-info" id="calendarInfo"></div>
-            <div class="calendar-setup" id="calendarSetup">
-                <h3>🎯 موادك</h3>
-                <p>أدخل أسماء المواد</p>
-                <div id="subjectsInputArea"></div>
-            </div>
+            <div class="calendar-setup" id="calendarSetup"><h3>🎯 موادك</h3><p>أدخل أسماء المواد</p><div id="subjectsInputArea"></div></div>
             <div id="calendarContent" style="display:none">
                 <div class="calendar-stats" id="calendarStats"></div>
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
-                    <h3 style="font-weight:800">📖 جدولك</h3>
-                    <button class="btn-add" onclick="resetCalendar()" style="padding:9px 18px;font-size:12px">🔄 إعادة</button>
-                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px"><h3 style="font-weight:800">📖 جدولك</h3><button class="btn-add" onclick="resetCalendar()" style="padding:9px 18px;font-size:12px">🔄 إعادة</button></div>
                 <div class="calendar-grid" id="calendarGrid"></div>
             </div>
         </section>
@@ -693,43 +643,24 @@ body.dark .stat-icon.purple{background:rgba(139,92,246,.2)}
                 <div class="stat-card"><div class="stat-icon green">🏆</div><div class="stat-info"><h3 id="statTotalCh">0</h3><p>تحدي</p></div></div>
                 <div class="stat-card"><div class="stat-icon purple">📈</div><div class="stat-info"><h3 id="statAvgMin">0</h3><p>متوسط يومي</p></div></div>
             </div>
-            <div class="card" style="margin-bottom:18px"><div class="section-head"><h3>📅 آخر 7 أيام</h3></div><div class="chart-container" id="weekChart"></div></div>
+            <div class="card"><div class="section-head"><h3>📅 آخر 7 أيام</h3></div><div class="chart-container" id="weekChart"></div></div>
         </section>
 
         <section class="view" id="view-subscription">
             <div class="pro-hero"><div style="position:relative;z-index:1"><h2>⭐ مذاكر PRO</h2><p>افتح كل المميزات</p></div></div>
             <div id="subscriptionStatus"></div>
-            <div class="whatsapp-note">
-                <div class="wa-icon">💬</div>
-                <div>بعد اختيار الخطة، سيتم تحويلك لـ<strong>واتساب</strong> — بعد الدفع تستلم <strong>كود التفعيل</strong></div>
-            </div>
+            <div class="whatsapp-note"><div class="wa-icon">💬</div><div>بعد اختيار الخطة، سيتم تحويلك لـ<strong>واتساب</strong> — بعد الدفع تستلم <strong>كود التفعيل</strong></div></div>
             <div class="plans-grid" id="plansGrid"></div>
         </section>
 
         <section class="view" id="view-procode">
             <div class="page-header"><h2>🔑 كود التفعيل</h2><p>أدخل الكود لتفعيل PRO</p></div>
-            <div class="procode-hero">
-                <h2>🔑 تفعيل PRO</h2>
-                <p>بعد إتمام الدفع عبر واتساب<br>ستستلم كود التفعيل — أدخله هنا</p>
-            </div>
+            <div class="procode-hero"><h2>🔑 تفعيل PRO</h2><p>بعد إتمام الدفع عبر واتساب<br>ستستلم كود التفعيل — أدخله هنا</p></div>
             <div class="procode-box">
                 <div id="procodeStatus"></div>
-                <div class="procode-input-wrap">
-                    <input type="text" class="procode-input" id="procodeInput" placeholder="MUDHAKIR-M-XXXXXX" maxlength="25">
-                    <span class="procode-input-icon">🔑</span>
-                </div>
+                <div class="procode-input-wrap"><input type="text" class="procode-input" id="procodeInput" placeholder="MUDHAKIR-M-XXXXXX" maxlength="25"><span class="procode-input-icon">🔑</span></div>
                 <button class="procode-btn" onclick="activateWithCode()">✨ تفعيل الكود</button>
-                <div class="procode-help">
-                    <h4>📋 كيف تحصل على الكود؟</h4>
-                    <ol>
-                        <li>اذهب لصفحة <strong>الاشتراك PRO</strong></li>
-                        <li>اختر الخطة (شهري/سنوي)</li>
-                        <li>سيتم تحويلك لواتساب — أرسل الرسالة</li>
-                        <li>ادفع عبر فودافون كاش / InstaPay</li>
-                        <li>ستستلم <strong>كود التفعيل</strong></li>
-                        <li>أدخل الكود هنا لتفعيل PRO</li>
-                    </ol>
-                </div>
+                <div class="procode-help"><h4>📋 كيف تحصل على الكود؟</h4><ol><li>اذهب لصفحة <strong>الاشتراك PRO</strong></li><li>اختر الخطة</li><li>أرسل رسالة واتساب</li><li>ادفع عبر فودافون كاش / InstaPay</li><li>ستستلم <strong>كود التفعيل</strong></li><li>أدخل الكود هنا</li></ol></div>
             </div>
         </section>
 
@@ -742,7 +673,7 @@ body.dark .stat-icon.purple{background:rgba(139,92,246,.2)}
                 <div class="setting-row"><div class="setting-info"><h4>🎯 مدة التركيز (د)</h4><p>افتراضي</p></div><input type="number" class="num-input" id="focusInput" min="1" max="120" value="25" onchange="updateSetting('focus',this.value)"></div>
                 <div class="setting-row"><div class="setting-info"><h4>☕ راحة قصيرة (د)</h4><p>بين الجلسات</p></div><input type="number" class="num-input" id="shortInput" min="1" max="30" value="5" onchange="updateSetting('short',this.value)"></div>
                 <div class="setting-row"><div class="setting-info"><h4>🌴 راحة طويلة (د)</h4><p>بعد دورة</p></div><input type="number" class="num-input" id="longInput" min="1" max="60" value="15" onchange="updateSetting('long',this.value)"></div>
-                <div class="setting-row"><div class="setting-info"><h4>🗑️ حذف البيانات</h4><p>بدون الملف الشخصي والاشتراك</p></div><button class="btn-danger" onclick="resetAll()">حذف</button></div>
+                <div class="setting-row"><div class="setting-info"><h4>🗑️ حذف البيانات</h4><p>بدون الملف الشخصي</p></div><button class="btn-danger" onclick="resetAll()">حذف</button></div>
             </div>
         </section>
     </main>
@@ -765,7 +696,6 @@ body.dark .stat-icon.purple{background:rgba(139,92,246,.2)}
 // ============ CONSTANTS ============
 const WHATSAPP_NUMBER = '201112447886';
 
-// 🔑 100 كود تفعيل (50 شهري + 50 سنوي) - هذه هي الأكواد الصحيحة
 const VALID_MONTHLY_CODES = [
 'MUDHAKIR-M-K7N2X9','MUDHAKIR-M-P3Q8R5','MUDHAKIR-M-T6V4W2','MUDHAKIR-M-Z8Y5B3','MUDHAKIR-M-C2D7E9',
 'MUDHAKIR-M-F4G9H1','MUDHAKIR-M-J5K3L8','MUDHAKIR-M-M7N4P2','MUDHAKIR-M-Q9R6S1','MUDHAKIR-M-U2V8W5',
@@ -790,9 +720,7 @@ const VALID_YEARLY_CODES = [
 'MUDHAKIR-Y-Z7A5B3','MUDHAKIR-Y-C9D2E7','MUDHAKIR-Y-F2G8H6','MUDHAKIR-Y-J4K3L9','MUDHAKIR-Y-M5N9P2',
 'MUDHAKIR-Y-Q7R4S6','MUDHAKIR-Y-T8U5V3','MUDHAKIR-Y-W9X2Y8','MUDHAKIR-Y-Z3A7B5','MUDHAKIR-Y-C4D9E1'
 ];
-const ALL_CODES = [...VALID_MONTHLY_CODES, ...VALID_YEARLY_CODES];
 
-// صفوف دراسية بألوان وأيقونات
 const EDUCATION_LEVELS = [
     { id:'p4', name:'الرابع الابتدائي', subjects:5, stage:'ابتدائي', color1:'#fbbf24', color2:'#f59e0b', icon:'📗' },
     { id:'p5', name:'الخامس الابتدائي', subjects:5, stage:'ابتدائي', color1:'#f59e0b', color2:'#ea580c', icon:'📘' },
@@ -843,15 +771,10 @@ const SHIELDS = [
     { id:'perfect_score', icon:'💯', name:'درجة كاملة', desc:'100% في امتحان', check:s=>s.perfectScore }
 ];
 
-// 200 تحدي
-const CHALLENGES_DATA = ['📚 اقرأ 20 صفحة','✏️ حل 10 مسائل رياضيات','📝 راجع ملاحظاتك','🧠 احفظ 5 كلمات','📖 اقرأ درساً','✍️ اكتب ملخصاً','🎯 جلسة بومودورو','💡 اشرح لغيرك','🔍 ابحث عن معلومة','📊 حل امتحان سابق','🌟 راجع بطاقاتك','⏰ ذاكر 45 دقيقة','🤔 اسأل سؤالاً','📓 اكتب 3 فوائد','🎓 راجع درساً قديماً','📝 حل 5 مسائل كيمياء','🧪 اقرأ تجربة','🌍 احفظ 3 عواصم','📐 حل مسألة هندسة','🔬 راجع أحياء','🎨 اكتب تعبير','📰 اقرأ خبراً','💻 تعلم مفهوم','🎵 احفظ قصيدة','🏛️ راجع تاريخ','🗺️ تعلم مواقع','🧮 حساب ذهني','📖 اقرأ رواية','✏️ حل تمارين','🔄 راجع درساً','📚 اقرأ 30 صفحة','🎯 حل 20 مسألة','📝 ملخص شامل','🧠 10 كلمات','📖 اشرح لصديق','💡 اكتشف خطأ','🎓 ذاكر 90 دقيقة','📊 امتحان كامل','🔍 أصعب درس','📚 كتاب قصير','✍️ 200 كلمة','🧪 تجربة علمية','🌐 موضوع معقد','📐 مسائل صعبة','🎯 3 دروس','📖 سورة قصيرة','🔬 بحث علمي','🧮 رياضيات','✏️ واجباتك','📚 رتب مكتبك','🚭 لا تدخين','📵 لا سوشيال','☕ لا قهوة','🍔 لا وجبات سريعة','🎮 لا ألعاب','📱 وقت شاشة','🚫 لا خروج','🕐 استيقظ مبكراً','🥤 لا غازية','💰 لا شراء','🛌 نم مبكراً','📞 لا ترد','🚶 امشِ','🍽️ لا أكل بين الوجبات','💧 8 أكواب','⏰ لا تأخر','🎧 بودكاست','📴 أغلق الهاتف','🥗 لا حلويات','🏃 تمرين','🚫 لا شكوى','😤 لا غضب','🙊 لا غيبة','💬 لا كذب','🤐 لا جدال','📵 لا يوتيوب','🚫 لا إنستجرام','🎬 لا نتفليكس','📱 لا تيك توك','🚫 لا فيسبوك','🎮 لا موبايل','📵 لا هاتف ليلاً','🌙 لا سهر','⏰ لا غفوة','🍫 لا شوكولاتة','🥤 لا عصائر','🍟 لا بطاطس','🍕 لا بيتزا','☕ لا نسكافيه','🚬 لا تدخين','💪 20 ضغط','🏃 اركض','🚶 5000 خطوة','💧 2 لتر','🧘 تأمل','😴 8 ساعات','🥗 وجبة صحية','🍎 فاكهة','🧴 عناية','🦷 نظّف أسنانك','🚴 دراجة','🏋️ جيم','🧘‍♂️ يوغا','🥗 لا سكر','💪 30 بطن','🏊 اسبح','🍵 شاي أعشاب','🌞 شمس','🥜 مكسرات','🍳 اطبخ','🚶 10000 خطوة','🏃 20 دقيقة','💪 30 ضغط','🚴 30 دقيقة','🧘 15 دقيقة','🥗 نباتي','🍎 سناك','💧 3 لتر','😴 قيلولة','🥗 لا سريع','🚶 30 دقيقة','🧘 تنفس','💪 إطالة','🥗 فطور','🍵 أخضر','🚴 جلسة','🏊 ماء','🥗 سلطة','🍎 تفاحة','💧 ماء قبل الأكل','🕌 الصلوات','📖 صفحة قرآن','🤲 ادعُ','📿 100 ذكر','🤲 للوالدين','📖 جزء','🕌 قيام','🤲 لصديق','☪️ صيام','🕌 الفجر','📿 استغفار','🤲 صلاة','📖 آية','🤲 للمرضى','📖 تدبر','🕌 سنن','🤲 10 نعم','📿 تسبيح','🕌 مسجد','📖 تفسير','🤲 للأمة','📿 ذكر أثناء المشي','🕌 تبسم','🤲 عافية','📖 ختم','📖 تطوير','🎯 أهداف','✅ راجع','📝 امتنان','😊 ابتسم','🤝 ساعد','🎁 صدقة','📞 اتصل','💌 رسالة','🌱 ازرع','🧹 نظّف','📚 رتب','🎯 هدف أسبوع','📅 جدول','📖 سيرة','🎓 مهارة','✍️ 5 أفكار','🎨 ارسم','🎵 أغنية','🌟 نقاط قوة','📞 صديق','🎁 هدية','🤝 اعتذر','💬 اسأل','🤗 عناق','🌿 طبيعة','🎨 إبداع','📚 مكتبة','🎁 اصنع','📝 يوميات','🧩 لغز','🚀 مشروع','📊 عادات','🎯 خطة','✍️ مقال','🎓 علّم','🤝 تطوع','💡 فكرة','🏆 إنجاز','🌟 تجاوز','🧹 نظّف','📦 رتب','🍽️ اطبخ','📞 قريب','🎉 احتفل'];
+// بيانات التحديات مبسطة هنا للاختصار لضمان عدم وجود أخطاء تمنع ظهور شاشة البداية
+const CHALLENGES_DATA = ['📚 اقرأ 20 صفحة','✏️ حل 10 مسائل','📝 راجع ملاحظاتك','🧠 احفظ 5 كلمات','📖 اقرأ درساً','✍️ اكتب ملخصاً','🎯 جلسة بومودورو','💡 اشرح لغيرك','🔍 ابحث عن معلومة','📊 حل امتحان سابق','🌟 راجع بطاقاتك','⏰ ذاكر 45 دقيقة','🤔 اسأل سؤالاً','📓 اكتب 3 فوائد','🎓 راجع درساً قديماً','📝 حل 5 مسائل','🧪 اقرأ تجربة','🌍 احفظ 3 عواصم','📐 حل مسألة','🔬 راجع أحياء','🎨 اكتب تعبير','📰 اقرأ خبراً','💻 تعلم مفهوم','🎵 احفظ قصيدة','🏛️ راجع تاريخ','🗺️ تعلم مواقع','🧮 حساب ذهني','📖 اقرأ رواية','✏️ حل تمارين','🔄 راجع درساً','📚 اقرأ 30 صفحة','🎯 حل 20 مسألة','📝 ملخص شامل','🧠 10 كلمات','📖 اشرح لصديق','💡 اكتشف خطأ','🎓 ذاكر 90 دقيقة','📊 امتحان كامل','🔍 أصعب درس','📚 كتاب قصير','✍️ 200 كلمة','🧪 تجربة','🌐 موضوع معقد','📐 مسائل صعبة','🎯 3 دروس','📖 سورة','🔬 بحث','🧮 رياضيات','✏️ واجباتك','📚 رتب مكتبك','🚭 لا تدخين','📵 لا سوشيال','☕ لا قهوة','🍔 لا وجبات','🎮 لا ألعاب','📱 وقت شاشة','🚫 لا خروج','🕐 استيقظ مبكراً','🥤 لا غازية','💰 لا شراء','🛌 نم مبكراً','📞 لا ترد','🚶 امشِ','🍽️ لا أكل','💧 8 أكواب','⏰ لا تأخر','🎧 بودكاست','📴 أغلق الهاتف','🥗 لا حلويات','🏃 تمرين','🚫 لا شكوى','😤 لا غضب','🙊 لا غيبة','💬 لا كذب','🤐 لا جدال','📵 لا يوتيوب','🚫 لا إنستجرام','🎬 لا نتفليكس','📱 لا تيك توك','🚫 لا فيسبوك','🎮 لا موبايل','📵 لا هاتف ليلاً','🌙 لا سهر','⏰ لا غفوة','🍫 لا شوكولاتة','🥤 لا عصائر','🍟 لا بطاطس','🍕 لا بيتزا','☕ لا نسكافيه','🚬 لا تدخين','💪 20 ضغط','🏃 اركض','🚶 5000 خطوة','💧 2 لتر','🧘 تأمل','😴 8 ساعات','🥗 وجبة صحية','🍎 فاكهة','🧴 عناية','🦷 نظّف أسنانك','🚴 دراجة','🏋️ جيم','🧘‍♂️ يوغا','🥗 لا سكر','💪 30 بطن','🏊 اسبح','🍵 شاي','🌞 شمس','🥜 مكسرات','🍳 اطبخ','🚶 10000 خطوة','🏃 20 دقيقة','💪 30 ضغط','🚴 30 دقيقة','🧘 15 دقيقة','🥗 نباتي','🍎 سناك','💧 3 لتر','😴 قيلولة','🥗 لا سريع','🚶 30 دقيقة','🧘 تنفس','💪 إطالة','🥗 فطور','🍵 أخضر','🚴 جلسة','🏊 ماء','🥗 سلطة','🍎 تفاحة','💧 ماء','🕌 الصلوات','📖 قرآن','🤲 ادعُ','📿 ذكر','🤲 للوالدين','📖 جزء','🕌 قيام','🤲 لصديق','☪️ صيام','🕌 الفجر','📿 استغفار','🤲 صلاة','📖 آية','🤲 للمرضى','📖 تدبر','🕌 سنن','🤲 نعم','📿 تسبيح','🕌 مسجد','📖 تفسير','🤲 للأمة','📿 ذكر','🕌 تبسم','🤲 عافية','📖 ختم','📖 تطوير','🎯 أهداف','✅ راجع','📝 امتنان','😊 ابتسم','🤝 ساعد','🎁 صدقة','📞 اتصل','💌 رسالة','🌱 ازرع','🧹 نظّف','📚 رتب','🎯 هدف','📅 جدول','📖 سيرة','🎓 مهارة','✍️ أفكار','🎨 ارسم','🎵 أغنية','🌟 قوة','📞 صديق','🎁 هدية','🤝 اعتذر','💬 اسأل','🤗 عناق','🌿 طبيعة','🎨 إبداع','📚 مكتبة','🎁 اصنع','📝 يوميات','🧩 لغز','🚀 مشروع','📊 عادات','🎯 خطة','✍️ مقال','🎓 علّم','🤝 تطوع','💡 فكرة','🏆 إنجاز','🌟 تجاوز','🧹 نظّف','📦 رتب','🍽️ اطبخ','📞 قريب','🎉 احتفل'];
 
-const QUOTES = [
-    "النجاح ليس صدفة 💪","كل دقيقة تقربك لحلمك 🎯","ابدأ وستأتي الأفكار ✨",
-    "العلم نور 📚","التركيز سر الإنجاز ⏱️","التعب اليوم راحة غداً 💎",
-    "أنت أقوى 🔥","خطوة كل يوم 👣","اعمل بصمت 🤫",
-    "كل بطل مبتدئ 🏆","التفوق اختيار ⭐","مذاكرة اليوم نجاح الغد 🎓"
-];
+const QUOTES = ["النجاح ليس صدفة 💪","كل دقيقة تقربك لحلمك 🎯","ابدأ وستأتي الأفكار ✨","العلم نور 📚","التركيز سر الإنجاز ⏱️","التعب اليوم راحة غداً 💎","أنت أقوى 🔥","خطوة كل يوم 👣","اعمل بصمت 🤫","كل بطل مبتدئ 🏆","التفوق اختيار ⭐","مذاكرة اليوم نجاح الغد 🎓"];
 
 // ============ STATE ============
 const DEFAULT_STATE = {
@@ -863,9 +786,7 @@ const DEFAULT_STATE = {
     calendar:{subjects:[],weekPlan:null,lastGenerated:null},
     challenges:{ completed:[] },
     nofap:{ active:false, startDate:null, checkIns:[], lastCheckIn:null, completed:false, history:[] },
-    usedCodes:[],
-    exams:[],
-    examResults:[]
+    usedCodes:[], exams:[], examResults:[]
 };
 
 let state = loadState();
@@ -873,6 +794,7 @@ let timer = { mode:'focus', timeLeft:25*60, totalTime:25*60, running:false, inte
 let currentExamDraft = null;
 let currentTakingExam = null;
 let currentExamAnswers = {};
+let selectedGrade = ''; // تعريف المتغير هنا لضمان عمله
 const CIRCUMFERENCE = 2 * Math.PI * 90;
 
 function loadState(){
@@ -903,9 +825,7 @@ function getProg(){ return state.points%100 }
 function esc(s){ const d=document.createElement('div'); d.textContent=s; return d.innerHTML }
 function addPoints(p){ state.points+=p; saveState(); renderLevel() }
 
-// ============ GRADE GRID RENDER ============
-let selectedGrade = '';
-
+// GRADE GRID RENDER FUNCTION
 function renderGradeGrid(){
     const grid = document.getElementById('gradeGrid');
     if(!grid) return;
@@ -915,43 +835,33 @@ function renderGradeGrid(){
         html += `<div class="grade-stage">${stage === 'ابتدائي'?'🏫':stage === 'إعدادي'?'📚':'🎓'} ${stage}</div>`;
         EDUCATION_LEVELS.filter(e=>e.stage === stage).forEach(e=>{
             const sel = selectedGrade === e.id ? 'selected' : '';
-            html += `
-                <div class="grade-card ${sel}" data-grade="${e.id}" 
-                     style="background:linear-gradient(135deg,${e.color1},${e.color2})"
-                     onclick="selectGrade('${e.id}')">
-                    <div class="grade-icon">${e.icon}</div>
-                    <div class="grade-name">${e.name}</div>
-                    <div class="grade-subjects">${e.subjects} مواد</div>
-                </div>
-            `;
+            html += `<div class="grade-card ${sel}" data-grade="${e.id}" style="background:linear-gradient(135deg,${e.color1},${e.color2})" onclick="selectGrade('${e.id}')"><div class="grade-icon">${e.icon}</div><div class="grade-name">${e.name}</div><div class="grade-subjects">${e.subjects} مواد</div></div>`;
         });
     });
     grid.innerHTML = html;
 }
 
-function selectGrade(id){
-    selectedGrade = id;
-    renderGradeGrid();
+function selectGrade(id){ 
+    selectedGrade = id; 
+    renderGradeGrid(); 
 }
 
-// ============ ONBOARDING ============
 function completeOnboarding(){
     const name = document.getElementById('obName').value.trim();
     const phone = document.getElementById('obPhone').value.trim();
     const country = document.getElementById('obCountry').value;
-
+    
     if(!name || name.length < 2){ showToast('اكتب اسمك','⚠️'); return }
     if(!phone || phone.length < 8){ showToast('اكتب رقم صحيح','⚠️'); return }
     if(!selectedGrade){ showToast('اختر صفك','⚠️'); return }
     if(!country){ showToast('اختر دولتك','⚠️'); return }
-
+    
     state.profile = { name, phone, educationId: selectedGrade, country, joinedAt: Date.now() };
     saveState();
     document.getElementById('onboarding').classList.remove('show');
     init();
     showToast(`🎉 أهلاً ${name}!`, '👋');
 }
-
 function editProfile(){
     document.getElementById('obName').value = state.profile.name;
     document.getElementById('obPhone').value = state.profile.phone;
@@ -960,15 +870,13 @@ function editProfile(){
     renderGradeGrid();
     document.getElementById('onboarding').classList.add('show');
 }
-
 function getEducationInfo(){ return EDUCATION_LEVELS.find(e => e.id === state.profile.educationId) || { subjects:5, name:'غير محدد', stage:'', icon:'📚' } }
 
-// ============ WHATSAPP ============
+// WHATSAPP
 function openWhatsApp(msg){
     const m = msg || 'السلام عليكم،\nأريد الاستفسار عن مذاكر PRO 👋';
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(m)}`, '_blank');
 }
-
 function contactPlan(planId){
     const plan = PLANS[planId];
     if(!plan) return;
@@ -976,38 +884,23 @@ function contactPlan(planId){
     const subtotal = plan.price;
     const tax = Math.round(subtotal * 0.15 * 100) / 100;
     const total = Math.round((subtotal + tax) * 100) / 100;
-    const msg = `السلام عليكم 🌟
-
-أريد الاشتراك في *مذاكر PRO* ⭐
-
-👤 بياناتي:
-• الاسم: ${p.name}
-• الهاتف: ${p.phone}
-• الصف: ${getEducationInfo().name}
-• الدولة: ${p.country}
-
-📦 الخطة: ${plan.icon} ${plan.name} - ${plan.period}
-💰 الإجمالي: ${total} ج.م
-
-📱 أرجو إرسال تفاصيل الدفع وكود التفعيل 🙏`;
+    const msg = `السلام عليكم 🌟\n\nأريد الاشتراك في *مذاكر PRO* ⭐\n\n👤 بياناتي:\n• الاسم: ${p.name}\n• الهاتف: ${p.phone}\n• الصف: ${getEducationInfo().name}\n• الدولة: ${p.country}\n\n📦 الخطة: ${plan.icon} ${plan.name} - ${plan.period}\n💰 الإجمالي: ${total} ج.م\n\n📱 أرجو إرسال تفاصيل الدفع وكود التفعيل 🙏`;
     openWhatsApp(msg);
     showToast('جاري التحويل لواتساب...','💬');
 }
 
-// ============ SUBSCRIPTION ============
+// SUBSCRIPTION
 function isPro(){
     if(!state.subscription?.active || !state.subscription.endDate) return false;
     if(new Date() > new Date(state.subscription.endDate)){ state.subscription.active = false; saveState(); return false }
     return true;
 }
-
 function subInfo(){
     const s = state.subscription;
     if(!s.endDate) return {active:false};
     const daysLeft = Math.max(0, Math.ceil((new Date(s.endDate)-new Date())/(1000*60*60*24)));
     return { ...s, daysLeft, isActive: s.active && daysLeft > 0, planInfo: s.plan ? PLANS[s.plan] : null };
 }
-
 function activatePro(planId, days){
     const plan = PLANS[planId];
     const start = new Date();
@@ -1025,55 +918,34 @@ function activatePro(planId, days){
     renderSubscription();
 }
 
-// ============ CODE ACTIVATION ============
 function activateWithCode(){
     const input = document.getElementById('procodeInput');
     const code = input.value.trim().toUpperCase();
     const statusEl = document.getElementById('procodeStatus');
-
-    if(!code){
-        statusEl.className = 'procode-status error';
-        statusEl.textContent = '⚠️ اكتب الكود';
-        return;
-    }
-
-    if(state.usedCodes.includes(code)){
-        statusEl.className = 'procode-status error';
-        statusEl.textContent = '❌ هذا الكود مستخدم بالفعل';
-        return;
-    }
-
+    if(!code){ statusEl.className = 'procode-status error'; statusEl.textContent = '⚠️ اكتب الكود'; return }
+    if(state.usedCodes.includes(code)){ statusEl.className = 'procode-status error'; statusEl.textContent = '❌ هذا الكود مستخدم'; return }
     let planId = null;
     if(VALID_MONTHLY_CODES.includes(code)) planId = 'monthly';
     else if(VALID_YEARLY_CODES.includes(code)) planId = 'yearly';
-
-    if(!planId){
-        statusEl.className = 'procode-status error';
-        statusEl.textContent = '❌ كود غير صحيح — تأكد من الصيغة';
-        return;
-    }
-
+    if(!planId){ statusEl.className = 'procode-status error'; statusEl.textContent = '❌ كود غير صحيح'; return }
     const days = planId === 'monthly' ? 30 : 365;
     activatePro(planId, days);
     state.usedCodes.push(code);
     saveState();
-
     statusEl.className = 'procode-status success';
     statusEl.textContent = `✅ تم تفعيل ${PLANS[planId].name} — متبقي ${days} يوم`;
-
     input.value = '';
-    showToast(`🎉 تم تفعيل PRO - ${PLANS[planId].name}`, '👑');
+    showToast(`🎉 تم تفعيل PRO`, '👑');
     checkAchievements();
 }
 
-// ============ MODE BANNER ============
+// BANNER
 function updateModeBanner(){
     const banner = document.getElementById('modeBanner');
     const online = navigator.onLine;
     const pro = isPro();
     const sub = subInfo();
     banner.className = 'mode-banner';
-
     if(!online && !pro){
         banner.classList.add('offline-warn');
         banner.innerHTML = '<span>📴 غير متصل — اشترك في PRO</span><button onclick="goToPro()">⭐ اشترك</button>';
@@ -1083,7 +955,7 @@ function updateModeBanner(){
     hideOfflineGate();
     if(pro && sub.isActive){
         banner.classList.add('pro');
-        banner.innerHTML = `<span class="pro-tag">👑 PRO</span><span>متبقي ${sub.daysLeft} يوم (${sub.planInfo?.name})</span><button onclick="switchView('subscription')">إدارة</button>`;
+        banner.innerHTML = `<span class="pro-tag">👑 PRO</span><span>متبقي ${sub.daysLeft} يوم</span><button onclick="switchView('subscription')">إدارة</button>`;
     } else if(sub.endDate && !sub.isActive){
         banner.classList.add('expired');
         banner.innerHTML = '<span>⏰ انتهى اشتراكك</span><button onclick="goToPro()">🔄 جدّد</button>';
@@ -1092,15 +964,12 @@ function updateModeBanner(){
         banner.innerHTML = '<span>🎁 الوضع المجاني</span><button onclick="goToPro()">⭐ ترقية</button>';
     }
 }
-
 function showOfflineGate(){ document.getElementById('offlineGate').classList.add('show') }
 function hideOfflineGate(){ document.getElementById('offlineGate').classList.remove('show') }
 function goToPro(){ switchView('subscription'); hideOfflineGate() }
-
 window.addEventListener('online', updateModeBanner);
 window.addEventListener('offline', updateModeBanner);
 
-// ============ TOAST / SOUND ============
 function showToast(msg, icon='✨'){
     const t = document.getElementById('toast');
     t.innerHTML = `<span>${icon}</span><span>${msg}</span>`;
@@ -1108,7 +977,6 @@ function showToast(msg, icon='✨'){
     clearTimeout(t._timer);
     t._timer = setTimeout(()=>t.classList.remove('show'), 2800);
 }
-
 function playSound(){
     if(!state.soundOn) return;
     try{
@@ -1126,7 +994,6 @@ function playSound(){
     }catch(e){}
 }
 
-// ============ LEVEL ============
 function renderLevel(){
     const lvl = getLevel(), prog = getProg();
     const setT = (id,v)=>{ const el=document.getElementById(id); if(el) el.textContent=v };
@@ -1135,7 +1002,6 @@ function renderLevel(){
     if(f) f.style.width = prog + '%';
 }
 
-// ============ VIEW SWITCH ============
 function switchView(v){
     document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
     document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));
@@ -1144,7 +1010,6 @@ function switchView(v){
     if(t) t.classList.add('active');
     if(n) n.classList.add('active');
     closeSidebar();
-
     if(v==='dashboard') renderDashboard();
     if(v==='challenges') renderChallenges();
     if(v==='nofap') renderNoFap();
@@ -1172,7 +1037,6 @@ function closeSidebar(){
 }
 document.getElementById('menuBtn')?.addEventListener('click', toggleSidebar);
 
-// ============ QUOTE / TITLE ============
 function getGreeting(){
     const h = new Date().getHours();
     if(h<12) return 'صباح الخير 🌅';
@@ -1191,24 +1055,13 @@ function getCurrentTitle(){
     return t;
 }
 
-// ============ DASHBOARD ============
 function renderDashboard(){
     const p = state.profile;
     const edu = getEducationInfo();
     const title = getCurrentTitle();
     const profileCard = document.getElementById('profileCard');
     if(profileCard){
-        profileCard.innerHTML = `
-            <div class="profile-avatar">👤</div>
-            <div class="profile-info">
-                <h2>${esc(p.name)}</h2>
-                <div class="profile-meta">
-                    <span>🎓 ${edu.name}</span>
-                    <span>🌍 ${p.country}</span>
-                </div>
-                <div class="title-badge">${title.icon} ${title.name}</div>
-            </div>
-        `;
+        profileCard.innerHTML = `<div class="profile-avatar">👤</div><div class="profile-info"><h2>${esc(p.name)}</h2><div class="profile-meta"><span>🎓 ${edu.name}</span><span>🌍 ${p.country}</span></div><div class="title-badge">${title.icon} ${title.name}</div></div>`;
     }
     document.getElementById('greeting').textContent = getGreeting() + ' ' + p.name;
     document.getElementById('dailyQuote').textContent = getDailyQuote();
@@ -1219,40 +1072,26 @@ function renderDashboard(){
 
     const prev = document.getElementById('taskPreview');
     const tasks = state.tasks.filter(t=>!t.done).slice(0,4);
-    if(tasks.length===0 && state.tasks.length===0){
-        prev.innerHTML = '<div class="empty-mini">لا توجد مهام<br><button class="see-all" onclick="switchView(\'tasks\')">أضف ←</button></div>';
-    } else if(tasks.length===0){
-        prev.innerHTML = '<div class="empty-mini">🎉 أكملت كل مهامك!</div>';
-    } else {
-        prev.innerHTML = tasks.map(t=>`<div class="task-preview-item"><div class="task-check" onclick="toggleTask('${t.id}')"></div><span>${esc(t.text)}</span></div>`).join('');
-    }
+    if(tasks.length===0 && state.tasks.length===0){ prev.innerHTML = '<div class="empty-mini">لا توجد مهام<br><button class="see-all" onclick="switchView(\'tasks\')">أضف ←</button></div>' }
+    else if(tasks.length===0){ prev.innerHTML = '<div class="empty-mini">🎉 أكملت كل مهامك!</div>' }
+    else { prev.innerHTML = tasks.map(t=>`<div class="task-preview-item"><div class="task-check" onclick="toggleTask('${t.id}')"></div><span>${esc(t.text)}</span></div>`).join('') }
 
     const ep = document.getElementById('examPreview');
     if(ep){
-        if(state.exams.length === 0){
-            ep.innerHTML = '<div class="empty-mini">لا توجد امتحانات<br><button class="see-all" onclick="switchView(\'exams\')">أضف ←</button></div>';
-        } else {
+        if(state.exams.length === 0){ ep.innerHTML = '<div class="empty-mini">لا توجد امتحانات<br><button class="see-all" onclick="switchView(\'exams\')">أضف ←</button></div>' }
+        else {
             ep.innerHTML = state.exams.slice(0,3).map(e => {
                 const result = state.examResults.find(r=>r.examId===e.id);
-                return `<div class="task-preview-item"><span style="font-size:20px">📝</span><div style="flex:1"><div style="font-weight:700;font-size:13px">${esc(e.title)}</div><div style="font-size:10px;color:var(--text-light)">${e.questions.length} أسئلة${result?` • النتيجة: ${result.score}/${result.total}`:''}</div></div></div>`;
+                return `<div class="task-preview-item"><span style="font-size:20px">📝</span><div style="flex:1"><div style="font-weight:700;font-size:13px">${esc(e.title)}</div><div style="font-size:10px;color:var(--text-light)">${e.questions.length} أسئلة${result?` • ${result.score}/${result.total}`:''}</div></div></div>`;
             }).join('');
         }
     }
     renderLevel();
 }
 
-// ============ CHALLENGES ============
-function getTodayChallengeIndex(){
-    const dayNum = Math.floor(Date.now()/(1000*60*60*24));
-    return dayNum % CHALLENGES_DATA.length;
-}
-function getChallengeForDate(date){
-    const dayNum = Math.floor(date.getTime()/(1000*60*60*24));
-    return dayNum % CHALLENGES_DATA.length;
-}
-function isDateChallengeCompleted(dateStr){
-    return state.challenges.completed.some(c=>c.date===dateStr);
-}
+function getTodayChallengeIndex(){ const dayNum = Math.floor(Date.now()/(1000*60*60*24)); return dayNum % CHALLENGES_DATA.length }
+function getChallengeForDate(date){ const dayNum = Math.floor(date.getTime()/(1000*60*60*24)); return dayNum % CHALLENGES_DATA.length }
+function isDateChallengeCompleted(dateStr){ return state.challenges.completed.some(c=>c.date===dateStr) }
 function isTodayChallengeCompleted(){ return isDateChallengeCompleted(todayStr()) }
 
 function completeTodayChallenge(){
@@ -1273,19 +1112,11 @@ function renderChallenges(){
     const tc = document.getElementById('todayChallenge');
     if(tc){
         tc.className = 'today-challenge' + (done?' done':'');
-        tc.innerHTML = `
-            <div class="tc-content">
-                <div class="tc-label">🎯 تحدي اليوم ${done?'✓':''}</div>
-                <h3>${esc(CHALLENGES_DATA[idx])}</h3>
-                <p>${done?'أحسنت! عُد غداً':'أكمل لتكسب 15 نقطة'}</p>
-                <button class="tc-btn" onclick="completeTodayChallenge()" ${done?'disabled':''}>${done?'✅ تم':'🏆 أكملت'}</button>
-            </div>
-        `;
+        tc.innerHTML = `<div class="tc-content"><div class="tc-label">🎯 تحدي اليوم ${done?'✓':''}</div><h3>${esc(CHALLENGES_DATA[idx])}</h3><p>${done?'أحسنت! عُد غداً':'أكمل لتكسب 15 نقطة'}</p><button class="tc-btn" onclick="completeTodayChallenge()" ${done?'disabled':''}>${done?'✅ تم':'🏆 أكملت'}</button></div>`;
     }
     const completedCount = state.challenges.completed.length;
     document.getElementById('completedCount').textContent = completedCount;
     document.getElementById('challengesProgressBar').style.width = (completedCount/200*100) + '%';
-
     const list = document.getElementById('challengesList');
     if(!list) return;
     let html = '';
@@ -1310,7 +1141,6 @@ function renderChallenges(){
     list.innerHTML = html;
 }
 
-// ============ NOFAP ============
 function startNoFap(){
     if(state.nofap.active){ showToast('التحدي نشط','⚠️'); return }
     if(!confirm('هل تبدأ تحدي العفة 7 أيام؟')) return;
@@ -1369,65 +1199,36 @@ function renderNoFap(){
         daysHTML += `<div class="nofap-day ${cls}">${i<=totalDays?'✓':i}</div>`;
     }
     let actionsHTML = '';
-    if(nf.completed){
-        actionsHTML = `<button class="nofap-btn secondary" onclick="startNoFap()">🔄 ابدأ تحدي جديد</button>`;
-    } else if(nf.active){
-        actionsHTML = `
-            <button class="nofap-btn primary" onclick="checkInNoFap()" ${canCheckIn?'':'disabled'}>${canCheckIn?'✅ أكملت اليوم':'✓ سجلت اليوم'}</button>
-            <button class="nofap-btn danger" onclick="relapseNoFap()">😔 انتكست</button>
-            <button class="nofap-btn secondary" onclick="resetNoFap()">🔄 إعادة</button>
-        `;
+    if(nf.completed){ actionsHTML = `<button class="nofap-btn secondary" onclick="startNoFap()">🔄 ابدأ تحدي جديد</button>` }
+    else if(nf.active){
+        actionsHTML = `<button class="nofap-btn primary" onclick="checkInNoFap()" ${canCheckIn?'':'disabled'}>${canCheckIn?'✅ أكملت اليوم':'✓ سجلت اليوم'}</button><button class="nofap-btn danger" onclick="relapseNoFap()">😔 انتكست</button><button class="nofap-btn secondary" onclick="resetNoFap()">🔄 إعادة</button>`;
     } else {
         actionsHTML = `<button class="nofap-btn primary" onclick="startNoFap()">🛡️ ابدأ التحدي</button>`;
     }
     tracker.className = 'nofap-tracker' + (nf.completed?' completed':'');
-    tracker.innerHTML = `
-        <div class="nofap-days">${daysHTML}</div>
-        <div class="nofap-progress-text">${nf.active || nf.completed ? `أكملت <strong>${totalDays}</strong> من 7 أيام` : 'لم تبدأ بعد'}</div>
-        <div class="nofap-actions">${actionsHTML}</div>
-    `;
+    tracker.innerHTML = `<div class="nofap-days">${daysHTML}</div><div class="nofap-progress-text">${nf.active || nf.completed ? `أكملت <strong>${totalDays}</strong> من 7 أيام` : 'لم تبدأ بعد'}</div><div class="nofap-actions">${actionsHTML}</div>`;
 }
 
-// ============ SHIELDS ============
 function renderShields(){
     const title = getCurrentTitle();
     const nextTitle = TITLES.find(t=>t.min > state.points);
     const currentCard = document.getElementById('currentTitleCard');
     if(currentCard){
-        currentCard.innerHTML = `
-            <div class="card" style="margin-bottom:18px;text-align:center;background:linear-gradient(135deg,rgba(245,158,11,.1),rgba(217,119,6,.1));border:2px solid var(--accent)">
-                <div style="font-size:64px;margin-bottom:8px">${title.icon}</div>
-                <h3 style="font-size:24px;font-weight:900;margin-bottom:4px">${title.name}</h3>
-                <p style="color:var(--text-light);font-size:13px;margin-bottom:12px">${title.desc}</p>
-                <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:13px;font-weight:700">
-                    <span>⭐ ${state.points} نقطة</span>
-                    ${nextTitle ? `<span>التالي: ${nextTitle.icon} ${nextTitle.name} (${nextTitle.min})</span>` : '<span>🎉 أعلى لقب!</span>'}
-                </div>
-            </div>
-        `;
+        currentCard.innerHTML = `<div class="card" style="margin-bottom:18px;text-align:center;background:linear-gradient(135deg,rgba(245,158,11,.1),rgba(217,119,6,.1));border:2px solid var(--accent)"><div style="font-size:64px;margin-bottom:8px">${title.icon}</div><h3 style="font-size:24px;font-weight:900;margin-bottom:4px">${title.name}</h3><p style="color:var(--text-light);font-size:13px;margin-bottom:12px">${title.desc}</p><div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:13px;font-weight:700"><span>⭐ ${state.points} نقطة</span>${nextTitle ? `<span>التالي: ${nextTitle.icon} ${nextTitle.name} (${nextTitle.min})</span>` : '<span>🎉 أعلى لقب!</span>'}</div></div>`;
     }
     const tg = document.getElementById('titlesGrid');
     if(tg){
         tg.innerHTML = TITLES.map(t=>{
             const isCurrent = t.name === title.name;
             const isLocked = state.points < t.min;
-            return `<div class="title-card ${isCurrent?'current':''} ${isLocked?'locked':''}">
-                <div class="title-icon">${isCurrent?t.icon:(isLocked?'🔒':t.icon)}</div>
-                <h4>${t.name}</h4>
-                <p>${t.desc}</p>
-                <div class="title-req">${t.min} نقطة</div>
-            </div>`;
+            return `<div class="title-card ${isCurrent?'current':''} ${isLocked?'locked':''}"><div class="title-icon">${isCurrent?t.icon:(isLocked?'🔒':t.icon)}</div><h4>${t.name}</h4><p>${t.desc}</p><div class="title-req">${t.min} نقطة</div></div>`;
         }).join('');
     }
     const sg = document.getElementById('shieldsGrid');
     if(sg){
         sg.innerHTML = SHIELDS.map(s=>{
             const unlocked = state.achievements.includes(s.id);
-            return `<div class="shield-card ${unlocked?'unlocked':'locked'}">
-                <div class="shield-ico">${unlocked?s.icon:'🔒'}</div>
-                <h4>${s.name}</h4>
-                <p>${s.desc}</p>
-            </div>`;
+            return `<div class="shield-card ${unlocked?'unlocked':'locked'}"><div class="shield-ico">${unlocked?s.icon:'🔒'}</div><h4>${s.name}</h4><p>${s.desc}</p></div>`;
         }).join('');
     }
 }
@@ -1448,15 +1249,11 @@ function getStats(){
         perfectScore: state.examResults.some(r=>r.score === r.total && r.total > 0)
     };
 }
-
 function checkAchievements(){
     const stats = getStats();
     let newly = [];
     SHIELDS.forEach(s=>{
-        if(!state.achievements.includes(s.id) && s.check(stats)){
-            state.achievements.push(s.id);
-            newly.push(s);
-        }
+        if(!state.achievements.includes(s.id) && s.check(stats)){ state.achievements.push(s.id); newly.push(s) }
     });
     if(newly.length > 0){
         saveState();
@@ -1465,34 +1262,17 @@ function checkAchievements(){
     }
 }
 
-// ============ EXAMS ============
-function renderExams(){
-    renderExamList();
-}
-
+// EXAMS
+function renderExams(){ renderExamList() }
 function handleExamPhoto(event){
     const file = event.target.files[0];
     if(!file) return;
-
-    if(!isPro()){
-        showToast('ميزة الامتحانات للمشتركين PRO فقط','⭐');
-        goToPro();
-        return;
-    }
-
-    if(typeof Tesseract === 'undefined'){
-        showToast('مكتبة OCR غير محملة — تحقق من الإنترنت','⚠️');
-        return;
-    }
-
+    if(!isPro()){ showToast('ميزة الامتحانات لـ PRO فقط','⭐'); goToPro(); return }
+    if(typeof Tesseract === 'undefined'){ showToast('مكتبة OCR غير محملة','⚠️'); return }
     const reader = new FileReader();
-    reader.onload = (e) => {
-        const imageData = e.target.result;
-        processExamImage(file, imageData);
-    };
+    reader.onload = (e) => { processExamImage(file, e.target.result) };
     reader.readAsDataURL(file);
 }
-
 async function processExamImage(file, imageData){
     const progressEl = document.getElementById('examProgress');
     const barEl = document.getElementById('examProgressBar');
@@ -1500,7 +1280,6 @@ async function processExamImage(file, imageData){
     progressEl.classList.add('show');
     barEl.style.width = '0%';
     pctEl.textContent = '0%';
-
     try{
         const worker = await Tesseract.createWorker('ara+eng', 1, {
             logger: m => {
@@ -1513,112 +1292,43 @@ async function processExamImage(file, imageData){
         });
         const { data: { text } } = await worker.recognize(file);
         await worker.terminate();
-
         progressEl.classList.remove('show');
         showExamCreator(text, imageData);
         showToast('✅ تم استخراج النص!','📝');
     } catch(err){
         console.error(err);
         progressEl.classList.remove('show');
-        showToast('فشل استخراج النص — جرّب صورة أوضح','⚠️');
+        showToast('فشل استخراج النص','⚠️');
     }
 }
-
 function showExamCreator(text, imageData){
-    currentExamDraft = {
-        id: uuid(),
-        title: '',
-        image: imageData,
-        extractedText: text,
-        questions: [
-            { q:'', options:['','','',''], answer:0 }
-        ]
-    };
+    currentExamDraft = { id: uuid(), title: '', image: imageData, extractedText: text, questions: [{ q:'', options:['','','',''], answer:0 }] };
     renderExamCreator();
 }
-
 function renderExamCreator(){
     const area = document.getElementById('examCreatorArea');
     if(!area || !currentExamDraft) return;
     const draft = currentExamDraft;
-
-    area.innerHTML = `
-        <div class="card" style="margin-bottom:16px">
-            <div class="section-head"><h3>📝 إنشاء الامتحان</h3><button class="see-all" onclick="cancelExamDraft()">إلغاء ✕</button></div>
-            ${draft.image ? `<img src="${draft.image}" class="exam-image-preview" alt="صفحة الدرس">` : ''}
-            <div class="ob-field" style="margin-bottom:12px">
-                <label>عنوان الامتحان</label>
-                <input type="text" id="examTitleInput" placeholder="مثال: امتحان الفصل الأول" value="${esc(draft.title)}" oninput="currentExamDraft.title = this.value">
-            </div>
-            <div class="extracted-text">
-                <h4>📄 النص المستخرج (عدّله لو فيه أخطاء)</h4>
-                <textarea oninput="currentExamDraft.extractedText = this.value">${esc(draft.extractedText)}</textarea>
-            </div>
-            <h4 style="font-size:14px;font-weight:800;margin-bottom:10px">❓ الأسئلة (${draft.questions.length})</h4>
-            <div id="examQuestionsList"></div>
-            <button class="btn-add" onclick="addExamQuestion()" style="width:100%;margin-top:8px">+ إضافة سؤال</button>
-            <button class="procode-btn" onclick="saveExamDraft()" style="margin-top:12px">💾 حفظ الامتحان</button>
-        </div>
-    `;
+    area.innerHTML = `<div class="card" style="margin-bottom:16px"><div class="section-head"><h3>📝 إنشاء الامتحان</h3><button class="see-all" onclick="cancelExamDraft()">إلغاء ✕</button></div>${draft.image ? `<img src="${draft.image}" class="exam-image-preview" alt="صفحة">` : ''}<div class="ob-field" style="margin-bottom:12px"><label>عنوان الامتحان</label><input type="text" id="examTitleInput" placeholder="مثال: امتحان الفصل الأول" value="${esc(draft.title)}" oninput="currentExamDraft.title = this.value"></div><div class="extracted-text"><h4>📄 النص المستخرج</h4><textarea oninput="currentExamDraft.extractedText = this.value">${esc(draft.extractedText)}</textarea></div><h4 style="font-size:14px;font-weight:800;margin-bottom:10px">❓ الأسئلة (${draft.questions.length})</h4><div id="examQuestionsList"></div><button class="btn-add" onclick="addExamQuestion()" style="width:100%;margin-top:8px">+ إضافة سؤال</button><button class="procode-btn" onclick="saveExamDraft()" style="margin-top:12px">💾 حفظ الامتحان</button></div>`;
     renderExamQuestions();
 }
-
 function renderExamQuestions(){
     const list = document.getElementById('examQuestionsList');
     if(!list || !currentExamDraft) return;
     const draft = currentExamDraft;
-    list.innerHTML = draft.questions.map((q, qi) => `
-        <div class="exam-question-item">
-            <div class="q-header">
-                <span class="q-num">سؤال ${qi+1}</span>
-                ${draft.questions.length > 1 ? `<button class="q-remove" onclick="removeExamQuestion(${qi})">✕</button>` : ''}
-            </div>
-            <input type="text" class="q-input" placeholder="نص السؤال" value="${esc(q.q)}" oninput="updateQuestionText(${qi}, this.value)">
-            <div style="font-size:11px;color:var(--text-light);font-weight:700;margin-bottom:5px">الإجابات (اختر الصحيحة):</div>
-            ${q.options.map((opt, oi) => `
-                <div class="option-row">
-                    <input type="radio" class="correct-radio" name="correct_${qi}" ${q.answer===oi?'checked':''} onchange="updateQuestionAnswer(${qi}, ${oi})">
-                    <input type="text" placeholder="الإجابة ${oi+1}" value="${esc(opt)}" oninput="updateQuestionOption(${qi}, ${oi}, this.value)">
-                </div>
-            `).join('')}
-        </div>
-    `).join('');
+    list.innerHTML = draft.questions.map((q, qi) => `<div class="exam-question-item"><div class="q-header"><span class="q-num">سؤال ${qi+1}</span>${draft.questions.length > 1 ? `<button class="q-remove" onclick="removeExamQuestion(${qi})">✕</button>` : ''}</div><input type="text" class="q-input" placeholder="نص السؤال" value="${esc(q.q)}" oninput="updateQuestionText(${qi}, this.value)"><div style="font-size:11px;color:var(--text-light);font-weight:700;margin-bottom:5px">الإجابات (اختر الصحيحة):</div>${q.options.map((opt, oi) => `<div class="option-row"><input type="radio" class="correct-radio" name="correct_${qi}" ${q.answer===oi?'checked':''} onchange="updateQuestionAnswer(${qi}, ${oi})"><input type="text" placeholder="الإجابة ${oi+1}" value="${esc(opt)}" oninput="updateQuestionOption(${qi}, ${oi}, this.value)"></div>`).join('')}</div>`).join('');
 }
-
-function addExamQuestion(){
-    currentExamDraft.questions.push({ q:'', options:['','','',''], answer:0 });
-    renderExamCreator();
-}
-
-function removeExamQuestion(idx){
-    currentExamDraft.questions.splice(idx, 1);
-    renderExamCreator();
-}
-
-function updateQuestionText(qi, val){
-    currentExamDraft.questions[qi].q = val;
-}
-function updateQuestionOption(qi, oi, val){
-    currentExamDraft.questions[qi].options[oi] = val;
-}
-function updateQuestionAnswer(qi, oi){
-    currentExamDraft.questions[qi].answer = oi;
-}
-
+function addExamQuestion(){ currentExamDraft.questions.push({ q:'', options:['','','',''], answer:0 }); renderExamCreator() }
+function removeExamQuestion(idx){ currentExamDraft.questions.splice(idx, 1); renderExamCreator() }
+function updateQuestionText(qi, val){ currentExamDraft.questions[qi].q = val }
+function updateQuestionOption(qi, oi, val){ currentExamDraft.questions[qi].options[oi] = val }
+function updateQuestionAnswer(qi, oi){ currentExamDraft.questions[qi].answer = oi }
 function saveExamDraft(){
     const d = currentExamDraft;
     if(!d.title.trim()){ showToast('اكتب عنوان الامتحان','⚠️'); return }
     const validQuestions = d.questions.filter(q => q.q.trim() && q.options.every(o=>o.trim()));
     if(validQuestions.length === 0){ showToast('أضف سؤال واحد على الأقل','⚠️'); return }
-    const exam = {
-        id: d.id,
-        title: d.title,
-        image: d.image,
-        extractedText: d.extractedText,
-        questions: validQuestions,
-        createdAt: Date.now()
-    };
-    state.exams.push(exam);
+    state.exams.push({ id: d.id, title: d.title, image: d.image, extractedText: d.extractedText, questions: validQuestions, createdAt: Date.now() });
     saveState();
     currentExamDraft = null;
     document.getElementById('examCreatorArea').innerHTML = '';
@@ -1626,40 +1336,17 @@ function saveExamDraft(){
     checkAchievements();
     showToast('✅ تم حفظ الامتحان!','📝');
 }
-
-function cancelExamDraft(){
-    if(!confirm('إلغاء إنشاء الامتحان؟')) return;
-    currentExamDraft = null;
-    document.getElementById('examCreatorArea').innerHTML = '';
-}
+function cancelExamDraft(){ if(!confirm('إلغاء؟')) return; currentExamDraft = null; document.getElementById('examCreatorArea').innerHTML = '' }
 
 function renderExamList(){
     const area = document.getElementById('examListArea');
     if(!area) return;
-    if(state.exams.length === 0){
-        area.innerHTML = '';
-        return;
-    }
-    area.innerHTML = `
-        <div class="card">
-            <div class="section-head"><h3>📚 امتحاناتك (${state.exams.length})</h3></div>
-            ${state.exams.map(exam => {
-                const result = state.examResults.find(r=>r.examId===exam.id);
-                return `<div class="exam-card">
-                    <div class="exam-card-info">
-                        <h4>${esc(exam.title)}</h4>
-                        <p>${exam.questions.length} أسئلة ${result?` • آخر نتيجة: ${result.score}/${result.total}`:''}</p>
-                    </div>
-                    <div class="exam-card-actions">
-                        <button class="icon-btn primary" onclick="startExam('${exam.id}')" title="ابدأ">▶️</button>
-                        <button class="icon-btn danger" onclick="deleteExam('${exam.id}')" title="حذف">🗑️</button>
-                    </div>
-                </div>`;
-            }).join('')}
-        </div>
-    `;
+    if(state.exams.length === 0){ area.innerHTML = ''; return }
+    area.innerHTML = `<div class="card"><div class="section-head"><h3>📚 امتحاناتك (${state.exams.length})</h3></div>${state.exams.map(exam => {
+        const result = state.examResults.find(r=>r.examId===exam.id);
+        return `<div class="exam-card"><div class="exam-card-info"><h4>${esc(exam.title)}</h4><p>${exam.questions.length} أسئلة ${result?` • آخر نتيجة: ${result.score}/${result.total}`:''}</p></div><div class="exam-card-actions"><button class="icon-btn primary" onclick="startExam('${exam.id}')">▶️</button><button class="icon-btn danger" onclick="deleteExam('${exam.id}')">🗑️</button></div></div>`;
+    }).join('')}</div>`;
 }
-
 function deleteExam(id){
     if(!confirm('حذف الامتحان؟')) return;
     state.exams = state.exams.filter(e=>e.id !== id);
@@ -1668,7 +1355,6 @@ function deleteExam(id){
     renderExamList();
     renderDashboard();
 }
-
 function startExam(examId){
     const exam = state.exams.find(e=>e.id === examId);
     if(!exam) return;
@@ -1676,35 +1362,17 @@ function startExam(examId){
     currentExamAnswers = {};
     renderExamTaking();
 }
-
 function renderExamTaking(){
     const area = document.getElementById('examCreatorArea');
     const exam = currentTakingExam;
     if(!area || !exam) return;
-    area.innerHTML = `
-        <div class="card" style="margin-bottom:16px">
-            <div class="section-head"><h3>📝 ${esc(exam.title)}</h3><button class="see-all" onclick="cancelExamTaking()">إلغاء ✕</button></div>
-            <div class="exam-take" id="examTakeBody">
-                ${exam.questions.map((q, qi) => `
-                    <div class="question-block">
-                        <h4>${qi+1}. ${esc(q.q)}</h4>
-                        ${q.options.map((opt, oi) => `
-                            <button class="answer-btn" data-q="${qi}" data-a="${oi}" onclick="selectAnswer(${qi}, ${oi}, this)">${esc(opt)}</button>
-                        `).join('')}
-                    </div>
-                `).join('')}
-            </div>
-            <button class="procode-btn" onclick="submitExam()">✅ إنهاء الامتحان وعرض النتيجة</button>
-        </div>
-    `;
+    area.innerHTML = `<div class="card" style="margin-bottom:16px"><div class="section-head"><h3>📝 ${esc(exam.title)}</h3><button class="see-all" onclick="cancelExamTaking()">إلغاء ✕</button></div><div class="exam-take" id="examTakeBody">${exam.questions.map((q, qi) => `<div class="question-block"><h4>${qi+1}. ${esc(q.q)}</h4>${q.options.map((opt, oi) => `<button class="answer-btn" data-q="${qi}" data-a="${oi}" onclick="selectAnswer(${qi}, ${oi}, this)">${esc(opt)}</button>`).join('')}</div>`).join('')}</div><button class="procode-btn" onclick="submitExam()">✅ إنهاء وعرض النتيجة</button></div>`;
 }
-
 function selectAnswer(qi, oi, btn){
     currentExamAnswers[qi] = oi;
     document.querySelectorAll(`.answer-btn[data-q="${qi}"]`).forEach(b=>b.classList.remove('selected'));
     btn.classList.add('selected');
 }
-
 function submitExam(){
     const exam = currentTakingExam;
     if(!exam) return;
@@ -1721,19 +1389,11 @@ function submitExam(){
     checkAchievements();
 
     const area = document.getElementById('examCreatorArea');
-    area.innerHTML = `
-        <div class="exam-result-card">
-            <h2>${pct}%</h2>
-            <p>أجبت ${correct} من ${total} بشكل صحيح</p>
-            <p style="margin-top:8px;font-size:14px;opacity:.9">${pct >= 80 ? '🎉 ممتاز!' : pct >= 50 ? '👍 جيد، استمر' : '💪 تحتاج مراجعة'}</p>
-        </div>
-        <button class="btn-add" onclick="cancelExamTaking()" style="width:100%;margin-top:12px">🔙 العودة</button>
-    `;
+    area.innerHTML = `<div class="exam-result-card"><h2>${pct}%</h2><p>أجبت ${correct} من ${total} بشكل صحيح</p><p style="margin-top:8px;font-size:14px;opacity:.9">${pct >= 80 ? '🎉 ممتاز!' : pct >= 50 ? '👍 جيد، استمر' : '💪 تحتاج مراجعة'}</p></div><button class="btn-add" onclick="cancelExamTaking()" style="width:100%;margin-top:12px">🔙 العودة</button>`;
     currentTakingExam = null;
     currentExamAnswers = {};
     renderExamList();
 }
-
 function cancelExamTaking(){
     currentTakingExam = null;
     currentExamAnswers = {};
@@ -1741,7 +1401,7 @@ function cancelExamTaking(){
     renderExamList();
 }
 
-// ============ TIMER ============
+// TIMER
 function getModeDuration(m){
     if(m==='focus') return state.settings.focus*60;
     if(m==='short') return state.settings.short*60;
@@ -1839,7 +1499,7 @@ document.querySelectorAll('.mode-tab').forEach(t => t.addEventListener('click', 
     initTimer(t.dataset.mode);
 }));
 
-// ============ TASKS ============
+// TASKS
 function addTask(){
     const inp = document.getElementById('taskInput');
     const pr = document.getElementById('taskPriority').value;
@@ -1897,7 +1557,7 @@ document.querySelectorAll('.filter-btn').forEach(b=>{
     });
 });
 
-// ============ FLASHCARDS ============
+// FLASHCARDS
 function addFlashcard(){
     const f = document.getElementById('fcFront').value.trim();
     const b = document.getElementById('fcBack').value.trim();
@@ -1936,7 +1596,7 @@ function renderFlashcards(){
 document.getElementById('fcFront')?.addEventListener('keypress', e=>{ if(e.key==='Enter') document.getElementById('fcBack').focus() });
 document.getElementById('fcBack')?.addEventListener('keypress', e=>{ if(e.key==='Enter') addFlashcard() });
 
-// ============ STATS ============
+// STATS
 function renderStats(){
     document.getElementById('statTotalMin').textContent = totalMin();
     document.getElementById('statTotalSessions').textContent = Math.floor(totalMin()/state.settings.focus);
@@ -1956,7 +1616,7 @@ function renderStats(){
     c.innerHTML = data.map(x=>`<div class="chart-bar-wrap"><div class="chart-value">${x.minutes>0?x.minutes+'د':''}</div><div class="chart-bar" style="height:${(x.minutes/max)*100}%"></div><div class="chart-label">${x.label}</div></div>`).join('');
 }
 
-// ============ CALENDAR ============
+// CALENDAR
 function getSubjectsPerDay(){
     const n = getEducationInfo().subjects;
     return Math.min(3, n);
@@ -2091,7 +1751,7 @@ function resetCalendar(){
     }
 }
 
-// ============ SUBSCRIPTION UI ============
+// SUBSCRIPTION UI
 function renderSubscription(){
     const sub = subInfo();
     const st = document.getElementById('subscriptionStatus');
@@ -2145,7 +1805,7 @@ function renderProCode(){
     }
 }
 
-// ============ SETTINGS ============
+// SETTINGS
 function renderSettings(){
     document.getElementById('themeToggle')?.classList.toggle('on', state.theme === 'dark');
     document.getElementById('soundToggle')?.classList.toggle('on', state.soundOn);
@@ -2183,10 +1843,9 @@ function resetAll(){
     }
 }
 
-// ============ INIT ============
+// INIT
 function init(){
     document.body.classList.toggle('dark', state.theme === 'dark');
-    renderGradeGrid();
     renderLevel();
     renderDashboard();
     renderTasks();
@@ -2202,2232 +1861,18 @@ function init(){
     setInterval(updateModeBanner, 60000);
 }
 
+// تشغيل الكود عند تحميل الصفحة
 document.addEventListener('DOMContentLoaded', ()=>{
-    renderGradeGrid();
+    renderGradeGrid(); // رسم المستطيلات الملونة فوراً
+    
     if(state.profile.name && state.profile.educationId && state.profile.country){
         document.getElementById('onboarding').classList.remove('show');
         init();
     } else {
         selectedGrade = '';
-        renderGradeGrid();
+        document.getElementById('onboarding').classList.add('show');
     }
 });
 </script>
 </body>
-                 </html><!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#6366f1">
-<title>مذاكر PRO</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--primary:#6366f1;--primary-dark:#4f46e5;--primary-light:#a5b4fc;--accent:#f59e0b;--success:#10b981;--danger:#ef4444;--pink:#ec4899;--gold:#f59e0b;--bg:#f8fafc;--card:#fff;--text:#1e293b;--text-light:#64748b;--border:#e2e8f0;--shadow-sm:0 2px 8px rgba(0,0,0,.04);--shadow:0 4px 20px rgba(0,0,0,.08);--shadow-lg:0 10px 40px rgba(99,102,241,.15)}
-body.dark{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--text-light:#94a3b8;--border:#334155;--shadow-sm:0 2px 8px rgba(0,0,0,.2);--shadow:0 4px 20px rgba(0,0,0,.3);--shadow-lg:0 10px 40px rgba(0,0,0,.4)}
-body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:background .3s,color .3s;overflow-x:hidden;padding-top:env(safe-area-inset-top)}
-button,input,select,textarea{font-family:inherit}
-
-/* ONBOARDING */
-.onboarding{position:fixed;inset:0;background:linear-gradient(135deg,#6366f1,#ec4899,#8b5cf6);z-index:9999;display:none;align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto}
-.onboarding.show{display:flex}
-.ob-content{background:var(--card);border-radius:28px;padding:28px 22px;max-width:520px;width:100%;box-shadow:0 25px 60px rgba(0,0,0,.3);margin:20px auto}
-.ob-logo{font-size:64px;text-align:center;margin-bottom:12px;animation:wave 2s infinite}
-@keyframes wave{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
-.ob-title{font-size:26px;font-weight:900;text-align:center;background:linear-gradient(135deg,var(--primary),var(--pink));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
-.ob-subtitle{text-align:center;color:var(--text-light);font-size:13px;margin-bottom:22px;line-height:1.6}
-.ob-field{margin-bottom:16px}
-.ob-field label{display:block;font-size:13px;font-weight:700;margin-bottom:8px;color:var(--text)}
-.ob-field input,.ob-field select{width:100%;padding:13px 16px;border:2px solid var(--border);border-radius:14px;font-size:14px;background:var(--bg);color:var(--text);font-weight:600}
-.ob-field input:focus,.ob-field select:focus{outline:none;border-color:var(--primary);background:var(--card);box-shadow:0 0 0 4px rgba(99,102,241,.15)}
-.ob-btn{width:100%;padding:16px;background:linear-gradient(135deg,var(--primary),var(--pink));color:#fff;border:none;border-radius:14px;font-size:16px;font-weight:900;cursor:pointer;margin-top:8px;box-shadow:0 8px 25px rgba(99,102,241,.4);transition:all .2s}
-.ob-btn:hover{transform:translateY(-3px)}
-.ob-info{background:linear-gradient(135deg,rgba(245,158,11,.1),rgba(217,119,6,.1));border:2px solid var(--accent);border-radius:14px;padding:12px 14px;margin-bottom:18px;font-size:12.5px;line-height:1.7}
-
-/* GRADE SELECTOR - COLORED CARDS */
-.grade-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.grade-card{padding:16px 12px;border-radius:16px;cursor:pointer;transition:all .25s;border:3px solid transparent;color:#fff;text-align:center;position:relative;overflow:hidden;min-height:88px;display:flex;flex-direction:column;justify-content:center;align-items:center}
-.grade-card:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 12px 30px rgba(0,0,0,.25)}
-.grade-card.selected{border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.4),0 12px 30px rgba(0,0,0,.3);transform:scale(1.03)}
-.grade-card.selected::after{content:'✓';position:absolute;top:6px;right:6px;background:#fff;color:#10b981;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px}
-.grade-icon{font-size:26px;margin-bottom:4px}
-.grade-name{font-size:12px;font-weight:800;line-height:1.3}
-.grade-subjects{font-size:10px;opacity:.9;margin-top:3px;font-weight:700}
-.grade-stage{grid-column:1/-1;font-size:12px;font-weight:900;color:var(--text-light);padding:8px 4px 2px;display:flex;align-items:center;gap:8px}
-.grade-stage::before,.grade-stage::after{content:'';flex:1;height:1px;background:var(--border)}
-
-/* BANNER */
-.mode-banner{padding:9px 18px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:12px;font-weight:700;text-align:center;flex-wrap:wrap}
-.mode-banner.free{background:linear-gradient(90deg,#fbbf24,#f59e0b);color:#422006}
-.mode-banner.pro{background:linear-gradient(90deg,#10b981,#059669);color:#fff}
-.mode-banner.expired{background:linear-gradient(90deg,#ef4444,#dc2626);color:#fff}
-.mode-banner.offline-warn{background:linear-gradient(90deg,#ef4444,#b91c1c);color:#fff;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.85}}
-.mode-banner button{background:rgba(0,0,0,.15);color:inherit;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:800;cursor:pointer;border:none}
-.pro-tag{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;background:rgba(255,255,255,.25);border-radius:20px;font-size:10px;font-weight:900}
-
-/* LAYOUT */
-.app{display:flex;min-height:calc(100vh - 40px)}
-.sidebar{width:250px;background:var(--card);border-left:1px solid var(--border);padding:20px 12px;display:flex;flex-direction:column;position:fixed;top:0;right:0;bottom:0;z-index:100;transition:transform .3s;overflow-y:auto}
-.brand{display:flex;align-items:center;gap:10px;padding:0 10px 20px;border-bottom:1px solid var(--border);margin-bottom:16px}
-.brand-icon{width:44px;height:44px;background:linear-gradient(135deg,var(--primary),var(--pink));border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 15px rgba(99,102,241,.3)}
-.brand-text h1{font-size:20px;font-weight:900;background:linear-gradient(135deg,var(--primary),var(--pink));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1.2}
-.brand-text p{font-size:10px;color:var(--text-light);font-weight:600}
-.nav{display:flex;flex-direction:column;gap:2px;flex:1}
-.nav-item{display:flex;align-items:center;gap:10px;padding:10px 14px;color:var(--text-light);font-size:13px;font-weight:600;border-radius:12px;transition:all .25s;text-align:right;width:100%;cursor:pointer;border:none;background:transparent}
-.nav-item span{flex:1}
-.nav-item:hover{background:var(--bg);color:var(--text)}
-.nav-item.active{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;box-shadow:0 6px 20px rgba(99,102,241,.35)}
-.nav-item.pro-item{color:var(--gold)}
-.nav-item.pro-item.active{background:linear-gradient(135deg,var(--gold),#d97706)}
-.nav-item.special{color:#10b981}
-.nav-item.special.active{background:linear-gradient(135deg,#10b981,#059669)}
-.sidebar-footer{padding-top:14px;border-top:1px solid var(--border)}
-.level-badge{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.level-circle{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#f97316);display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:15px}
-.level-name{font-weight:700;font-size:13px}
-.level-xp{font-size:11px;color:var(--text-light)}
-.xp-bar{height:6px;background:var(--bg);border-radius:10px;overflow:hidden}
-.xp-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--pink));border-radius:10px;transition:width .5s}
-.main{flex:1;margin-right:250px;padding:24px 32px;max-width:calc(100% - 250px)}
-.view{display:none;animation:fadeIn .4s ease}
-.view.active{display:block}
-@keyframes fadeIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
-.page-header{margin-bottom:22px}
-.page-header h2{font-size:26px;font-weight:900;margin-bottom:5px}
-.page-header p{color:var(--text-light);font-size:14px}
-.card{background:var(--card);border-radius:20px;padding:22px;box-shadow:var(--shadow);border:1px solid var(--border)}
-
-/* PROFILE */
-.profile-card{background:linear-gradient(135deg,var(--primary),var(--pink));color:#fff;border-radius:22px;padding:22px;margin-bottom:18px;display:flex;align-items:center;gap:16px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
-.profile-avatar{width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:36px;flex-shrink:0;border:3px solid rgba(255,255,255,.4)}
-.profile-info{flex:1}
-.profile-info h2{font-size:22px;font-weight:900;margin-bottom:4px}
-.profile-info .profile-meta{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;opacity:.95;margin-top:6px}
-.profile-info .profile-meta span{display:flex;align-items:center;gap:4px}
-.title-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;background:rgba(255,255,255,.25);border-radius:20px;font-size:13px;font-weight:900;margin-top:8px;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.35)}
-
-/* DASHBOARD */
-.greeting-card{background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;padding:22px;border-radius:20px;margin-bottom:18px;position:relative;overflow:hidden;box-shadow:var(--shadow-lg)}
-.greeting-content h2{font-size:22px;margin-bottom:6px;font-weight:900}
-.greeting-content p{font-size:14px;opacity:.95;margin-bottom:14px}
-.quote-box{background:rgba(255,255,255,.2);backdrop-filter:blur(10px);padding:13px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.3);font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:10px}
-.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:20px}
-.stat-card{background:var(--card);padding:16px;border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--border);display:flex;align-items:center;gap:12px;transition:transform .3s}
-.stat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
-.stat-icon{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
-.stat-icon.blue{background:linear-gradient(135deg,#dbeafe,#bfdbfe)}
-.stat-icon.orange{background:linear-gradient(135deg,#fed7aa,#fdba74)}
-.stat-icon.green{background:linear-gradient(135deg,#d1fae5,#a7f3d0)}
-.stat-icon.purple{background:linear-gradient(135deg,#e9d5ff,#d8b4fe)}
-body.dark .stat-icon.blue{background:rgba(59,130,246,.2)}
-body.dark .stat-icon.orange{background:rgba(245,158,11,.2)}
-body.dark .stat-icon.green{background:rgba(16,185,129,.2)}
-body.dark .stat-icon.purple{background:rgba(139,92,246,.2)}
-.stat-info h3{font-size:22px;font-weight:900;line-height:1;margin-bottom:3px}
-.stat-info p{font-size:11px;color:var(--text-light);font-weight:600}
-.two-col{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.section-head h3{font-size:16px;font-weight:800}
-.see-all{color:var(--primary);font-size:12px;font-weight:700;background:none;border:none;cursor:pointer}
-.task-preview{display:flex;flex-direction:column;gap:7px}
-.task-preview-item{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg);border-radius:11px}
-.task-check{width:20px;height:20px;border:2px solid var(--border);border-radius:6px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
-.task-check.done{background:var(--success);border-color:var(--success);color:#fff;font-size:13px}
-.task-preview-item span{font-size:13px;font-weight:600}
-.empty-mini{text-align:center;padding:22px 10px;color:var(--text-light);font-size:13px}
-
-/* TIMER */
-.timer-container{display:flex;flex-direction:column;align-items:center;padding:10px}
-.mode-tabs{display:flex;gap:6px;background:var(--card);padding:5px;border-radius:50px;margin-bottom:30px;border:1px solid var(--border)}
-.mode-tab{padding:9px 20px;color:var(--text-light);font-size:13px;font-weight:700;border-radius:50px;background:none;border:none;cursor:pointer}
-.mode-tab.active{background:var(--primary);color:#fff}
-.timer-ring-wrap{position:relative;width:280px;height:280px;margin-bottom:30px}
-.timer-ring{width:100%;height:100%;transform:rotate(-90deg)}
-.ring-bg{fill:none;stroke:var(--border);stroke-width:12}
-.ring-progress{fill:none;stroke:url(#tg);stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset .5s linear;filter:drop-shadow(0 0 10px rgba(99,102,241,.5))}
-.timer-display{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.timer-display .time{font-size:54px;font-weight:900;background:linear-gradient(135deg,var(--primary),var(--pink));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.timer-display .mode-label{font-size:13px;font-weight:700;color:var(--text-light);margin-top:8px;letter-spacing:2px}
-.timer-controls{display:flex;gap:14px;align-items:center}
-.btn-timer{width:60px;height:60px;border-radius:50%;font-size:24px;display:flex;align-items:center;justify-content:center;border:none;cursor:pointer}
-.btn-main{background:linear-gradient(135deg,var(--primary),var(--pink));color:#fff;width:76px;height:76px;font-size:30px;box-shadow:0 8px 25px rgba(99,102,241,.4)}
-.btn-sec{background:var(--card);color:var(--text);border:2px solid var(--border)}
-.timer-info{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.info-chip{background:var(--card);padding:9px 16px;border-radius:50px;border:1px solid var(--border);font-size:12px;font-weight:700;color:var(--text-light);display:flex;align-items:center;gap:6px}
-.info-chip strong{color:var(--text)}
-
-/* TASKS */
-.task-input-wrap{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
-.task-input{flex:1;min-width:180px;padding:13px 18px;border:2px solid var(--border);border-radius:12px;font-size:14px;background:var(--card);color:var(--text)}
-.task-input:focus{outline:none;border-color:var(--primary)}
-.task-select{padding:13px 18px;border:2px solid var(--border);border-radius:12px;font-size:14px;background:var(--card);color:var(--text);font-weight:600;cursor:pointer}
-.btn-add{padding:13px 26px;background:linear-gradient(135deg,var(--primary),var(--pink));color:#fff;font-size:14px;font-weight:700;border-radius:12px;border:none;cursor:pointer}
-.filter-tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
-.filter-btn{padding:7px 16px;border:1.5px solid var(--border);background:var(--card);color:var(--text-light);font-size:12px;font-weight:700;border-radius:50px;cursor:pointer}
-.filter-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
-.task-list{display:flex;flex-direction:column;gap:8px}
-.task-item{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--card);border-radius:14px;border:1px solid var(--border)}
-.task-item.done{opacity:.65}
-.task-item.done .task-text{text-decoration:line-through;color:var(--text-light)}
-.task-priority{width:4px;height:28px;border-radius:4px;flex-shrink:0}
-.priority-high{background:var(--danger)}
-.priority-medium{background:var(--accent)}
-.priority-low{background:var(--success)}
-.task-text{flex:1;font-weight:600;font-size:14px}
-.task-badge{font-size:10px;padding:3px 9px;border-radius:20px;font-weight:700}
-.badge-high{background:rgba(239,68,68,.15);color:var(--danger)}
-.badge-medium{background:rgba(245,158,11,.15);color:var(--accent)}
-.badge-low{background:rgba(16,185,129,.15);color:var(--success)}
-.task-del{color:var(--text-light);font-size:16px;padding:5px;border-radius:8px;background:none;border:none;cursor:pointer}
-.empty-state{text-align:center;padding:50px 20px;color:var(--text-light)}
-.empty-state .icon{font-size:50px;margin-bottom:14px;opacity:.6}
-.empty-state h4{font-size:16px;color:var(--text);margin-bottom:6px}
-
-/* EXAMS */
-.exams-hero{background:linear-gradient(135deg,#a855f7,#7c3aed,#5b21b6);color:#fff;border-radius:22px;padding:26px 24px;text-align:center;margin-bottom:18px;position:relative;overflow:hidden;box-shadow:0 15px 40px rgba(139,92,246,.35)}
-.exams-hero::before{content:'📸';position:absolute;font-size:220px;opacity:.1;top:50%;left:50%;transform:translate(-50%,-50%)}
-.exams-hero h2{font-size:24px;font-weight:900;margin-bottom:8px;position:relative;z-index:1}
-.exams-hero p{font-size:14px;opacity:.95;line-height:1.7;position:relative;z-index:1}
-.exam-upload-card{background:var(--card);border:2px dashed var(--primary);border-radius:20px;padding:32px 20px;text-align:center;margin-bottom:18px;cursor:pointer;transition:all .25s}
-.exam-upload-card:hover{background:rgba(99,102,241,.05);border-color:var(--primary-dark);transform:translateY(-3px)}
-.exam-upload-card .upload-icon{font-size:56px;margin-bottom:12px}
-.exam-upload-card h3{font-size:17px;font-weight:900;margin-bottom:6px}
-.exam-upload-card p{font-size:13px;color:var(--text-light);line-height:1.6}
-.exam-image-preview{max-width:100%;border-radius:14px;margin-bottom:14px;box-shadow:var(--shadow)}
-.exam-progress{background:var(--bg);border-radius:14px;padding:14px 16px;margin-bottom:14px;display:none}
-.exam-progress.show{display:block}
-.exam-progress .progress-label{font-size:13px;font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between}
-.exam-progress .progress-bar-outer{height:10px;background:var(--border);border-radius:10px;overflow:hidden}
-.exam-progress .progress-bar-inner{height:100%;background:linear-gradient(90deg,var(--primary),var(--pink));border-radius:10px;width:0%;transition:width .3s}
-.extracted-text{background:var(--bg);border-radius:14px;padding:14px;margin-bottom:14px}
-.extracted-text h4{font-size:14px;font-weight:800;margin-bottom:8px}
-.extracted-text textarea{width:100%;min-height:120px;padding:10px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:13px;background:var(--card);color:var(--text);resize:vertical}
-.exam-question-item{background:var(--bg);border-radius:14px;padding:14px;margin-bottom:10px;border:1px solid var(--border)}
-.exam-question-item .q-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.exam-question-item .q-num{font-size:12px;font-weight:800;color:var(--primary)}
-.exam-question-item .q-remove{background:transparent;border:none;color:var(--danger);cursor:pointer;font-size:16px}
-.exam-question-item .q-input{width:100%;padding:10px;border:2px solid var(--border);border-radius:8px;font-size:13px;background:var(--card);color:var(--text);margin-bottom:6px;font-weight:600}
-.exam-question-item .q-input:focus{outline:none;border-color:var(--primary)}
-.option-row{display:flex;gap:6px;margin-bottom:5px;align-items:center}
-.option-row input{flex:1;padding:8px 10px;border:1.5px solid var(--border);border-radius:6px;font-size:12px;background:var(--card);color:var(--text)}
-.option-row input:focus{outline:none;border-color:var(--primary)}
-.option-row .correct-radio{width:18px;height:18px;cursor:pointer;flex-shrink:0;accent-color:var(--success)}
-.option-row .correct-label{font-size:10px;color:var(--text-light);font-weight:700;min-width:22px;text-align:center}
-.exam-card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;transition:all .2s}
-.exam-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
-.exam-card-info{flex:1}
-.exam-card-info h4{font-size:15px;font-weight:800;margin-bottom:4px}
-.exam-card-info p{font-size:12px;color:var(--text-light)}
-.exam-card-actions{display:flex;gap:6px}
-.icon-btn{width:38px;height:38px;border-radius:10px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .2s}
-.icon-btn.primary{background:linear-gradient(135deg,var(--primary),var(--pink));color:#fff}
-.icon-btn.danger{background:rgba(239,68,68,.1);color:var(--danger)}
-.icon-btn:hover{transform:scale(1.1)}
-
-/* EXAM TAKING MODAL */
-.exam-take{background:var(--card);border-radius:16px;padding:20px;margin-bottom:14px;border:2px solid var(--primary)}
-.exam-take .question-block{margin-bottom:20px}
-.exam-take .question-block h4{font-size:15px;font-weight:800;margin-bottom:12px;line-height:1.6}
-.exam-take .answer-btn{width:100%;padding:12px 16px;margin-bottom:8px;background:var(--bg);border:2px solid var(--border);border-radius:12px;text-align:right;font-size:13px;font-weight:600;cursor:pointer;color:var(--text);transition:all .2s}
-.exam-take .answer-btn:hover{border-color:var(--primary);background:rgba(99,102,241,.05)}
-.exam-take .answer-btn.selected{background:linear-gradient(135deg,var(--primary),var(--pink));color:#fff;border-color:var(--primary)}
-.exam-take .answer-btn.correct{background:linear-gradient(135deg,#10b981,#059669);color:#fff;border-color:var(--success)}
-.exam-take .answer-btn.wrong{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;border-color:var(--danger)}
-.exam-result-card{background:linear-gradient(135deg,#10b981,#059669);color:#fff;padding:28px;border-radius:20px;text-align:center;margin-bottom:16px}
-.exam-result-card h2{font-size:44px;font-weight:900;margin-bottom:8px}
-.exam-result-card p{font-size:15px;opacity:.95}
-
-/* CHALLENGES */
-.today-challenge{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border-radius:22px;padding:24px;margin-bottom:18px;position:relative;overflow:hidden;box-shadow:0 15px 40px rgba(245,158,11,.35)}
-.today-challenge::before{content:'🏆';position:absolute;font-size:200px;opacity:.1;top:50%;left:50%;transform:translate(-50%,-50%)}
-.today-challenge.done{background:linear-gradient(135deg,#10b981,#059669)}
-.today-challenge .tc-content{position:relative;z-index:1}
-.today-challenge .tc-label{display:inline-block;padding:4px 14px;background:rgba(255,255,255,.25);border-radius:20px;font-size:11px;font-weight:800;margin-bottom:10px}
-.today-challenge h3{font-size:22px;font-weight:900;margin-bottom:8px;line-height:1.4}
-.today-challenge p{font-size:14px;opacity:.95;margin-bottom:16px}
-.tc-btn{padding:12px 28px;background:#fff;color:#d97706;border:none;border-radius:30px;font-size:15px;font-weight:900;cursor:pointer}
-.today-challenge.done .tc-btn{color:#059669;cursor:default}
-.challenges-progress{display:flex;align-items:center;gap:12px;background:var(--card);padding:16px;border-radius:16px;margin-bottom:18px;border:1px solid var(--border)}
-.challenges-progress .progress-icon{font-size:32px}
-.challenges-progress .progress-info{flex:1}
-.challenges-progress h4{font-size:14px;font-weight:800;margin-bottom:4px}
-.challenges-progress p{font-size:12px;color:var(--text-light)}
-.progress-bar{height:10px;background:var(--bg);border-radius:10px;overflow:hidden;margin-top:8px}
-.progress-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--pink));border-radius:10px;transition:width .5s}
-.challenges-list{display:flex;flex-direction:column;gap:8px;max-height:500px;overflow-y:auto}
-.challenge-item{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--card);border-radius:14px;border:1px solid var(--border)}
-.challenge-item.completed{background:linear-gradient(135deg,rgba(16,185,129,.08),rgba(5,150,105,.08));border-color:var(--success)}
-.challenge-item.missed{opacity:.5}
-.challenge-item.today{background:linear-gradient(135deg,rgba(245,158,11,.1),rgba(217,119,6,.1));border:2px solid var(--accent)}
-.challenge-day-num{width:44px;height:44px;border-radius:12px;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;font-weight:900}
-.challenge-day-num small{font-size:9px;color:var(--text-light);font-weight:600}
-.challenge-day-num strong{font-size:14px}
-.challenge-item.completed .challenge-day-num{background:var(--success);color:#fff}
-.challenge-item.today .challenge-day-num{background:var(--accent);color:#fff}
-.challenge-text{flex:1;font-size:13px;font-weight:600;line-height:1.5}
-.challenge-status{font-size:20px}
-
-/* NOFAP */
-.nofap-hero{background:linear-gradient(135deg,#0ea5e9,#0284c7,#1e40af);color:#fff;border-radius:22px;padding:26px;text-align:center;margin-bottom:18px;position:relative;overflow:hidden}
-.nofap-hero::before{content:'🛡️';position:absolute;font-size:220px;opacity:.1;top:50%;left:50%;transform:translate(-50%,-50%)}
-.nofap-hero h2{font-size:24px;font-weight:900;margin-bottom:8px;position:relative;z-index:1}
-.nofap-hero p{font-size:14px;opacity:.95;line-height:1.7;position:relative;z-index:1}
-.nofap-hero .nofap-warning{background:rgba(255,255,255,.2);border-radius:12px;padding:12px 16px;margin-top:14px;font-size:12.5px;line-height:1.7;position:relative;z-index:1}
-.nofap-tracker{background:var(--card);border-radius:22px;padding:24px;border:1px solid var(--border);box-shadow:var(--shadow)}
-.nofap-tracker.completed{border:3px solid var(--success)}
-.nofap-days{display:flex;justify-content:center;gap:8px;margin-bottom:22px;flex-wrap:wrap}
-.nofap-day{width:44px;height:44px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;color:var(--text-light);border:2px solid var(--border)}
-.nofap-day.done{background:linear-gradient(135deg,#10b981,#059669);color:#fff;border-color:var(--success);transform:scale(1.1)}
-.nofap-day.today{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border-color:var(--accent);animation:pulse 2s infinite}
-.nofap-day.future{opacity:.4}
-.nofap-progress-text{text-align:center;font-size:15px;font-weight:700;margin-bottom:18px}
-.nofap-progress-text strong{color:var(--primary);font-size:22px}
-.nofap-actions{display:flex;flex-direction:column;gap:10px}
-.nofap-btn{padding:14px;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer;border:none}
-.nofap-btn.primary{background:linear-gradient(135deg,#10b981,#059669);color:#fff}
-.nofap-btn.secondary{background:var(--bg);color:var(--text);border:2px solid var(--border)}
-.nofap-btn.danger{background:transparent;color:var(--danger);border:2px solid var(--danger)}
-.nofap-btn:disabled{opacity:.5;cursor:not-allowed}
-
-/* TITLES & SHIELDS */
-.titles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
-.title-card{padding:16px;background:var(--card);border-radius:16px;border:2px solid var(--border);text-align:center}
-.title-card.current{border-color:var(--accent);background:linear-gradient(135deg,rgba(245,158,11,.1),rgba(217,119,6,.1))}
-.title-card.locked{opacity:.55;filter:grayscale(.7)}
-.title-card .title-icon{font-size:38px;margin-bottom:6px}
-.title-card h4{font-size:13px;font-weight:900;margin-bottom:3px}
-.title-card p{font-size:10.5px;color:var(--text-light)}
-.title-card .title-req{margin-top:6px;padding:2px 10px;background:var(--bg);border-radius:20px;font-size:10px;font-weight:700;display:inline-block}
-.shields-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
-.shield-card{padding:18px 10px;background:var(--card);border-radius:16px;border:2px solid var(--border);text-align:center}
-.shield-card.unlocked{background:linear-gradient(135deg,rgba(99,102,241,.08),rgba(236,72,153,.08));border-color:var(--primary)}
-.shield-card.locked{opacity:.45;filter:grayscale(1)}
-.shield-card .shield-ico{font-size:42px;margin-bottom:8px}
-.shield-card h4{font-size:12px;font-weight:800;margin-bottom:3px}
-.shield-card p{font-size:10px;color:var(--text-light);line-height:1.4}
-
-/* CALENDAR */
-.calendar-info{background:linear-gradient(135deg,rgba(99,102,241,.1),rgba(236,72,153,.1));border:2px solid var(--primary);border-radius:16px;padding:16px;margin-bottom:18px;display:flex;align-items:center;gap:12px;font-size:14px;font-weight:700}
-.calendar-info .cal-icon{font-size:32px;flex-shrink:0}
-.calendar-setup{background:var(--card);border-radius:20px;padding:24px;border:1px solid var(--border);box-shadow:var(--shadow);margin-bottom:18px}
-.calendar-setup h3{font-size:18px;font-weight:800;margin-bottom:6px}
-.calendar-setup p{color:var(--text-light);font-size:13px;margin-bottom:18px}
-.subjects-input-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:18px;text-align:right}
-.subject-input-wrap{position:relative;display:flex;align-items:center}
-.subject-num{position:absolute;right:10px;width:22px;height:22px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;z-index:1}
-.subject-input{width:100%;padding:12px 40px 12px 14px;border:2px solid var(--border);border-radius:12px;font-size:13px;background:var(--bg);color:var(--text);font-weight:600}
-.subject-input:focus{outline:none;border-color:var(--primary)}
-.calendar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-.day-card{background:var(--card);border-radius:18px;padding:18px;box-shadow:var(--shadow);border:1px solid var(--border)}
-.day-card.today{border:2px solid var(--primary);box-shadow:0 8px 30px rgba(99,102,241,.25)}
-.day-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)}
-.day-name{font-size:16px;font-weight:900;color:var(--primary)}
-.day-badge{font-size:10px;font-weight:700;padding:3px 9px;background:var(--bg);border-radius:20px;color:var(--text-light)}
-.day-card.today .day-badge{background:var(--primary);color:#fff}
-.subject-block{margin-bottom:12px;padding:10px;background:var(--bg);border-radius:10px}
-.subject-block:last-child{margin-bottom:0}
-.subject-name{font-size:13px;font-weight:800;margin-bottom:8px}
-.task-row{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:7px;margin-bottom:5px;background:var(--card);cursor:pointer}
-.task-row.done{opacity:.55}
-.task-row.done .task-label{text-decoration:line-through}
-.task-label{flex:1;font-size:12px;font-weight:600}
-.task-icon{font-size:13px}
-.calendar-stats{background:linear-gradient(135deg,var(--primary),var(--pink));color:#fff;padding:18px 22px;border-radius:14px;margin-bottom:18px;display:flex;justify-content:space-around;flex-wrap:wrap;gap:14px}
-.cal-stat{text-align:center}
-.cal-stat h4{font-size:22px;font-weight:900;line-height:1}
-.cal-stat p{font-size:11px;opacity:.9;margin-top:3px}
-
-/* FLASHCARDS */
-.fc-add{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin-bottom:18px}
-.fc-input{padding:13px 18px;border:2px solid var(--border);border-radius:12px;font-size:13px;background:var(--card);color:var(--text)}
-.fc-input:focus{outline:none;border-color:var(--primary)}
-.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.flashcard{height:170px;perspective:1000px;cursor:pointer}
-.fc-inner{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
-.flashcard.flipped .fc-inner{transform:rotateY(180deg)}
-.fc-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:18px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:var(--shadow);border:1px solid var(--border)}
-.fc-front{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;font-size:15px;font-weight:700;line-height:1.5}
-.fc-back{background:var(--card);color:var(--text);transform:rotateY(180deg);font-size:14px;font-weight:600;overflow-y:auto}
-.fc-delete{position:absolute;top:8px;left:8px;background:rgba(255,255,255,.25);color:#fff;width:26px;height:26px;border-radius:50%;font-size:13px;z-index:2;border:none;cursor:pointer}
-.fc-hint{position:absolute;bottom:8px;right:10px;font-size:10px;opacity:.7}
-
-/* STATS */
-.chart-container{display:flex;align-items:flex-end;justify-content:space-between;height:200px;gap:10px;padding:15px 0}
-.chart-bar-wrap{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px}
-.chart-value{font-size:11px;font-weight:700;color:var(--text-light);height:16px}
-.chart-bar{width:100%;max-width:44px;background:linear-gradient(to top,var(--primary),var(--primary-light));border-radius:8px 8px 4px 4px;min-height:4px}
-.chart-label{font-size:11px;font-weight:700;color:var(--text-light)}
-
-/* SUBSCRIPTION */
-.pro-hero{background:linear-gradient(135deg,#f59e0b,#d97706,#b45309);color:#fff;padding:30px 24px;border-radius:22px;margin-bottom:18px;text-align:center;position:relative;overflow:hidden}
-.pro-hero h2{font-size:26px;font-weight:900;margin-bottom:10px;position:relative;z-index:1}
-.pro-hero p{font-size:14px;opacity:.95;position:relative;z-index:1}
-.status-card{background:var(--card);border-radius:18px;padding:18px;margin-bottom:18px;border:2px solid var(--border);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.status-card.active{border-color:var(--success);background:linear-gradient(135deg,rgba(16,185,129,.08),rgba(5,150,105,.08))}
-.status-card.expired{border-color:var(--danger)}
-.status-icon{font-size:38px}
-.status-info{flex:1;min-width:180px}
-.status-info h3{font-size:17px;font-weight:800;margin-bottom:5px}
-.status-info p{color:var(--text-light);font-size:13px}
-.pro-meta{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap;font-size:12px}
-.pro-meta span{display:flex;align-items:center;gap:5px;font-weight:700}
-.plans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-bottom:18px}
-.plan-card{background:var(--card);border:2px solid var(--border);border-radius:22px;padding:24px 20px;text-align:center;position:relative;transition:all .3s}
-.plan-card.featured{border-color:var(--gold);background:linear-gradient(135deg,rgba(245,158,11,.05),rgba(217,119,6,.05))}
-.plan-card.featured::before{content:'الأفضل قيمة';position:absolute;top:-12px;right:22px;background:linear-gradient(135deg,var(--gold),#d97706);color:#fff;font-size:11px;font-weight:800;padding:4px 14px;border-radius:20px}
-.plan-icon{font-size:42px;margin-bottom:10px}
-.plan-name{font-size:20px;font-weight:900;margin-bottom:6px}
-.plan-desc{font-size:12px;color:var(--text-light);margin-bottom:16px;min-height:34px}
-.plan-price{display:flex;align-items:baseline;justify-content:center;gap:6px;margin-bottom:5px}
-.plan-price .currency{font-size:17px;font-weight:700;color:var(--text-light)}
-.plan-price .amount{font-size:42px;font-weight:900;background:linear-gradient(135deg,var(--primary),var(--pink));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
-.plan-period{font-size:12px;color:var(--text-light);font-weight:700;margin-bottom:5px}
-.plan-savings{display:inline-block;padding:3px 11px;background:rgba(16,185,129,.15);color:var(--success);border-radius:20px;font-size:11px;font-weight:800;margin-bottom:16px}
-.plan-features{list-style:none;text-align:right;margin-bottom:18px;padding:0}
-.plan-features li{padding:7px 0;font-size:12px;font-weight:600;display:flex;align-items:center;gap:8px}
-.plan-features li::before{content:'✓';width:18px;height:18px;background:var(--success);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;flex-shrink:0}
-.plan-btn{width:100%;padding:14px;background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;border-radius:12px;font-size:14px;font-weight:800;border:none;cursor:pointer}
-.whatsapp-note{background:linear-gradient(135deg,rgba(37,211,102,.1),rgba(18,140,126,.1));border:2px solid #25d366;border-radius:14px;padding:14px 18px;margin-bottom:16px;display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600}
-.whatsapp-note .wa-icon{font-size:30px;flex-shrink:0}
-
-/* PRO CODE */
-.procode-hero{background:linear-gradient(135deg,#10b981,#059669,#047857);color:#fff;border-radius:22px;padding:28px 24px;text-align:center;margin-bottom:18px;position:relative;overflow:hidden}
-.procode-hero::before{content:'🔑';position:absolute;font-size:220px;opacity:.08;top:50%;left:50%;transform:translate(-50%,-50%)}
-.procode-hero h2{font-size:26px;font-weight:900;margin-bottom:8px;position:relative;z-index:1}
-.procode-hero p{font-size:14px;opacity:.95;line-height:1.7;position:relative;z-index:1}
-.procode-box{background:var(--card);border-radius:22px;padding:26px;border:1px solid var(--border);box-shadow:var(--shadow)}
-.procode-input-wrap{position:relative;margin-bottom:16px}
-.procode-input{width:100%;padding:18px 60px 18px 20px;border:3px solid var(--border);border-radius:16px;font-size:16px;background:var(--bg);color:var(--text);text-align:center;font-weight:900;letter-spacing:1px;text-transform:uppercase}
-.procode-input:focus{outline:none;border-color:var(--success);background:var(--card);box-shadow:0 0 0 5px rgba(16,185,129,.15)}
-.procode-input-icon{position:absolute;top:50%;transform:translateY(-50%);right:18px;font-size:26px;pointer-events:none}
-.procode-btn{width:100%;padding:16px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;border-radius:14px;font-size:16px;font-weight:900;cursor:pointer}
-.procode-help{background:linear-gradient(135deg,rgba(245,158,11,.1),rgba(217,119,6,.1));border:2px solid var(--accent);border-radius:14px;padding:16px;margin-top:18px;font-size:13px;line-height:1.8}
-.procode-help h4{font-weight:900;margin-bottom:8px;font-size:14px}
-.procode-help ol{padding-right:20px}
-.procode-help li{margin-bottom:6px}
-.procode-status{padding:16px;border-radius:14px;margin-bottom:16px;font-size:14px;font-weight:700;text-align:center}
-.procode-status.success{background:linear-gradient(135deg,rgba(16,185,129,.1),rgba(5,150,105,.1));border:2px solid var(--success);color:var(--success)}
-.procode-status.error{background:linear-gradient(135deg,rgba(239,68,68,.1),rgba(220,38,38,.1));border:2px solid var(--danger);color:var(--danger)}
-
-/* SETTINGS */
-.setting-row{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--border);gap:14px}
-.setting-row:last-child{border-bottom:none}
-.setting-info h4{font-size:14px;font-weight:700;margin-bottom:3px}
-.setting-info p{font-size:12px;color:var(--text-light)}
-.num-input{width:65px;padding:7px 10px;border:2px solid var(--border);border-radius:10px;font-size:14px;font-weight:700;text-align:center;background:var(--card);color:var(--text)}
-.toggle{width:48px;height:28px;border-radius:30px;background:var(--border);position:relative;transition:background .3s;flex-shrink:0;border:none;cursor:pointer}
-.toggle.on{background:var(--primary)}
-.toggle::after{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .3s}
-.toggle.on::after{transform:translateX(-20px)}
-.btn-danger{padding:9px 22px;background:transparent;border:2px solid var(--danger);color:var(--danger);font-size:13px;font-weight:700;border-radius:10px;cursor:pointer}
-
-/* MOBILE */
-.mobile-top{display:none;padding:14px 18px;background:var(--card);border-bottom:1px solid var(--border);justify-content:space-between;align-items:center;position:sticky;top:0;z-index:99}
-.mobile-brand{font-size:18px;font-weight:900;background:linear-gradient(135deg,var(--primary),var(--pink));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.mobile-level{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700}
-.mobile-level .dot{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#f97316);display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99;display:none}
-.overlay.show{display:block}
-@media(max-width:900px){
-  .sidebar{transform:translateX(100%);width:100%;max-width:300px}
-  .sidebar.open{transform:translateX(0)}
-  .main{margin-right:0;padding:18px 14px;max-width:100%}
-  .mobile-top{display:flex}
-  .two-col{grid-template-columns:1fr}
-  .timer-ring-wrap{width:230px;height:230px}
-  .timer-display .time{font-size:42px}
-  .fc-add{grid-template-columns:1fr}
-  .page-header h2{font-size:22px}
-  .calendar-grid{grid-template-columns:1fr}
-  .profile-card{flex-direction:column;text-align:center}
-  .profile-info .profile-meta{justify-content:center}
-}
-
-/* OFFLINE GATE */
-.offline-gate{position:fixed;inset:0;background:linear-gradient(135deg,#1e293b,#0f172a);z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;text-align:center;color:#fff}
-.offline-gate.show{display:flex}
-.offline-content{max-width:420px}
-.offline-icon{font-size:70px;margin-bottom:18px;animation:bounce 2s infinite}
-@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-.offline-gate h2{font-size:24px;font-weight:900;margin-bottom:10px}
-.offline-gate p{font-size:14px;opacity:.85;line-height:1.7;margin-bottom:20px}
-.pro-cta{padding:14px 28px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;font-size:15px;font-weight:800;border-radius:30px;border:none;cursor:pointer}
-
-.wa-float{position:fixed;bottom:24px;left:24px;width:58px;height:58px;background:linear-gradient(135deg,#25d366,#128c7e);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;box-shadow:0 8px 25px rgba(37,211,102,.5);cursor:pointer;z-index:9000;border:none}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(150px);background:var(--card);color:var(--text);padding:12px 22px;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.2);font-weight:700;font-size:13px;z-index:99999;transition:transform .4s cubic-bezier(0.34,1.56,0.64,1);display:flex;align-items:center;gap:8px;border:1px solid var(--border)}
-.toast.show{transform:translateX(-50%) translateY(0)}
-</style>
-</head>
-<body>
-
-<!-- ONBOARDING -->
-<div class="onboarding show" id="onboarding">
-    <div class="ob-content">
-        <div class="ob-logo">📚</div>
-        <div class="ob-title">مذاكر PRO</div>
-        <div class="ob-subtitle">رفيقك في رحلة التفوق — أدخل بياناتك عشان نخصص تجربتك</div>
-        <div class="ob-info">💡 سيتم تخصيص عدد مواد التقويم تلقائياً حسب صفك الدراسي</div>
-        <div class="ob-field">
-            <label>👤 الاسم الكامل</label>
-            <input type="text" id="obName" placeholder="اكتب اسمك" maxlength="50">
-        </div>
-        <div class="ob-field">
-            <label>📱 رقم الهاتف (واتساب)</label>
-            <input type="tel" id="obPhone" placeholder="01xxxxxxxxx" maxlength="15">
-        </div>
-        <div class="ob-field">
-            <label>🎓 الصف الدراسي</label>
-            <div class="grade-grid" id="gradeGrid"></div>
-        </div>
-        <div class="ob-field">
-            <label>🌍 الدولة</label>
-            <select id="obCountry">
-                <option value="">-- اختر دولتك --</option>
-                <option value="مصر">مصر 🇪🇬</option>
-                <option value="السعودية">السعودية 🇸🇦</option>
-                <option value="الإمارات">الإمارات 🇦🇪</option>
-                <option value="الأردن">الأردن 🇯🇴</option>
-                <option value="الكويت">الكويت 🇰🇼</option>
-                <option value="قطر">قطر 🇶🇦</option>
-                <option value="البحرين">البحرين 🇧🇭</option>
-                <option value="عمان">عمان 🇴🇲</option>
-                <option value="اليمن">اليمن 🇾🇪</option>
-                <option value="سوريا">سوريا 🇸🇾</option>
-                <option value="لبنان">لبنان 🇱🇧</option>
-                <option value="فلسطين">فلسطين 🇵🇸</option>
-                <option value="العراق">العراق 🇮🇶</option>
-                <option value="ليبيا">ليبيا 🇱🇾</option>
-                <option value="تونس">تونس 🇹🇳</option>
-                <option value="الجزائر">الجزائر 🇩🇿</option>
-                <option value="المغرب">المغرب 🇲🇦</option>
-                <option value="السودان">السودان 🇸🇩</option>
-                <option value="أخرى">أخرى 🌍</option>
-            </select>
-        </div>
-        <button class="ob-btn" onclick="completeOnboarding()">🚀 ابدأ رحلتك الآن</button>
-    </div>
-</div>
-
-<div class="mode-banner" id="modeBanner"></div>
-
-<div class="mobile-top">
-    <button id="menuBtn" style="background:none;border:none;font-size:24px;cursor:pointer;color:var(--text)">☰</button>
-    <div class="mobile-brand">📚 مذاكر PRO</div>
-    <div class="mobile-level"><span>LVL</span><div class="dot" id="mobileLevel">1</div></div>
-</div>
-
-<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
-
-<div class="app">
-    <aside class="sidebar" id="sidebar">
-        <div class="brand">
-            <div class="brand-icon">📚</div>
-            <div class="brand-text"><h1>مذاكر PRO</h1><p>رفيقك في التفوق</p></div>
-        </div>
-        <nav class="nav">
-            <button class="nav-item active" data-view="dashboard">🏠 <span>الرئيسية</span></button>
-            <button class="nav-item special" data-view="challenges">🏆 <span>التحديات</span></button>
-            <button class="nav-item special" data-view="nofap">🛡️ <span>تحدي العفة</span></button>
-            <button class="nav-item special" data-view="shields">🎖️ <span>دروعي</span></button>
-            <button class="nav-item" data-view="exams">📸 <span>الامتحانات</span></button>
-            <button class="nav-item" data-view="timer">⏱️ <span>المؤقت</span></button>
-            <button class="nav-item" data-view="tasks">✅ <span>المهام</span></button>
-            <button class="nav-item" data-view="calendar">📅 <span>التقويم</span></button>
-            <button class="nav-item" data-view="flashcards">🗂️ <span>البطاقات</span></button>
-            <button class="nav-item" data-view="stats">📊 <span>الإحصائيات</span></button>
-            <button class="nav-item pro-item" data-view="subscription">⭐ <span>الاشتراك PRO</span></button>
-            <button class="nav-item pro-item" data-view="procode">🔑 <span>كود التفعيل</span></button>
-            <button class="nav-item" data-view="settings">⚙️ <span>الإعدادات</span></button>
-        </nav>
-        <div class="sidebar-footer">
-            <div class="level-badge">
-                <div class="level-circle" id="levelCircle">1</div>
-                <div><div class="level-name">المستوى <span id="levelNum">1</span></div><div class="level-xp"><span id="levelXp">0</span> / 100 XP</div></div>
-            </div>
-            <div class="xp-bar"><div class="xp-fill" id="xpFill" style="width:0%"></div></div>
-        </div>
-    </aside>
-
-    <main class="main">
-        <section class="view active" id="view-dashboard">
-            <div class="profile-card" id="profileCard"></div>
-            <div class="greeting-card">
-                <div class="greeting-content">
-                    <h2 id="greeting">أهلاً بك 👋</h2>
-                    <p>كل دقيقة مذاكرة تقربك من حلمك!</p>
-                    <div class="quote-box"><span style="font-size:22px">💡</span><span id="dailyQuote">...</span></div>
-                </div>
-            </div>
-            <div class="stats-grid">
-                <div class="stat-card"><div class="stat-icon blue">⏱️</div><div class="stat-info"><h3 id="statTodayMin">0</h3><p>دقيقة اليوم</p></div></div>
-                <div class="stat-card"><div class="stat-icon orange">🔥</div><div class="stat-info"><h3 id="statStreak">0</h3><p>يوم متتالي</p></div></div>
-                <div class="stat-card"><div class="stat-icon green">🏆</div><div class="stat-info"><h3 id="statChallenges">0</h3><p>تحديات مكتملة</p></div></div>
-                <div class="stat-card"><div class="stat-icon purple">⭐</div><div class="stat-info"><h3 id="statPoints">0</h3><p>إجمالي النقاط</p></div></div>
-            </div>
-            <div class="two-col">
-                <div class="card"><div class="section-head"><h3>📝 مهامك</h3><button class="see-all" onclick="switchView('tasks')">عرض الكل ←</button></div><div class="task-preview" id="taskPreview"></div></div>
-                <div class="card"><div class="section-head"><h3>📸 امتحاناتك</h3><button class="see-all" onclick="switchView('exams')">عرض الكل ←</button></div><div id="examPreview"></div></div>
-            </div>
-        </section>
-
-        <section class="view" id="view-challenges">
-            <div class="page-header"><h2>🏆 التحديات اليومية</h2><p>تحدي جديد كل يوم — 200 تحدي</p></div>
-            <div class="today-challenge" id="todayChallenge"></div>
-            <div class="challenges-progress">
-                <div class="progress-icon">📊</div>
-                <div class="progress-info">
-                    <h4>تقدمك</h4>
-                    <p>أكملت <strong id="completedCount">0</strong> من 200 تحدي</p>
-                    <div class="progress-bar"><div class="progress-fill" id="challengesProgressBar" style="width:0%"></div></div>
-                </div>
-            </div>
-            <div class="card">
-                <div class="section-head"><h3>📅 آخر 7 أيام + القادم</h3></div>
-                <div class="challenges-list" id="challengesList"></div>
-            </div>
-        </section>
-
-        <section class="view" id="view-nofap">
-            <div class="page-header"><h2>🛡️ تحدي العفة</h2><p>امتنع 7 أيام كاملة</p></div>
-            <div class="nofap-hero">
-                <h2>🛡️ تحدّي النقاء</h2>
-                <p>الامتناع عن العادة السرية لمدة 7 أيام متتالية<br>لتقوية إرادتك وتطهير نفسك</p>
-                <div class="nofap-warning">⚠️ <strong>تنبيه:</strong> إذا انتكست لا تحزن — أعد المحاولة! الفوز الحقيقي هو ألا تتوقف عن المحاولة.</div>
-            </div>
-            <div class="nofap-tracker" id="nofapTracker"></div>
-        </section>
-
-        <section class="view" id="view-shields">
-            <div class="page-header"><h2>🎖️ دروعي وألقابي</h2><p>مجموعتك من الدروع والألقاب</p></div>
-            <div id="currentTitleCard"></div>
-            <div class="card" style="margin-bottom:18px"><div class="section-head"><h3>🎖️ الألقاب</h3></div><div class="titles-grid" id="titlesGrid"></div></div>
-            <div class="card"><div class="section-head"><h3>🛡️ الدروع</h3></div><div class="shields-grid" id="shieldsGrid"></div></div>
-        </section>
-
-        <section class="view" id="view-exams">
-            <div class="page-header"><h2>📸 الامتحانات</h2><p>صوّر صفحة الدرس وسنستخرج النص لعمل امتحان</p></div>
-            <div class="exams-hero">
-                <h2>📸 من صورة إلى امتحان</h2>
-                <p>صوّر صفحة من كتابك، وسنستخرج النص<br>لتقوم بإنشاء أسئلة امتحان</p>
-            </div>
-            <div id="examMainView">
-                <div class="exam-upload-card" onclick="document.getElementById('examPhotoInput').click()">
-                    <div class="upload-icon">📷</div>
-                    <h3>اضغط هنا لتصوير أو اختيار صورة</h3>
-                    <p>صوّر صفحة الدرس من كتابك بوضوح</p>
-                </div>
-                <input type="file" id="examPhotoInput" accept="image/*" capture="environment" style="display:none" onchange="handleExamPhoto(event)">
-                <div class="exam-progress" id="examProgress">
-                    <div class="progress-label"><span>⏳ جاري استخراج النص...</span><span id="examProgressPct">0%</span></div>
-                    <div class="progress-bar-outer"><div class="progress-bar-inner" id="examProgressBar"></div></div>
-                </div>
-                <div id="examCreatorArea"></div>
-                <div id="examListArea"></div>
-            </div>
-        </section>
-
-        <section class="view" id="view-timer">
-            <div class="page-header"><h2>⏱️ مؤقت التركيز</h2><p>تقنية بومودورو</p></div>
-            <div class="timer-container">
-                <div class="mode-tabs">
-                    <button class="mode-tab active" data-mode="focus">🎯 تركيز</button>
-                    <button class="mode-tab" data-mode="short">☕ راحة</button>
-                    <button class="mode-tab" data-mode="long">🌴 راحة طويلة</button>
-                </div>
-                <div class="timer-ring-wrap">
-                    <svg class="timer-ring" viewBox="0 0 200 200">
-                        <defs><linearGradient id="tg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#ec4899"/></linearGradient></defs>
-                        <circle class="ring-bg" cx="100" cy="100" r="90"></circle>
-                        <circle class="ring-progress" id="ringProgress" cx="100" cy="100" r="90"></circle>
-                    </svg>
-                    <div class="timer-display"><div class="time" id="timerTime">25:00</div><div class="mode-label" id="timerMode">تركيز</div></div>
-                </div>
-                <div class="timer-controls">
-                    <button class="btn-timer btn-sec" onclick="resetTimer()">🔄</button>
-                    <button class="btn-timer btn-main" onclick="toggleTimer()" id="startBtn">▶️</button>
-                    <button class="btn-timer btn-sec" onclick="skipTimer()">⏭️</button>
-                </div>
-                <div class="timer-info">
-                    <div class="info-chip">🎯 جلسات: <strong id="todaySessions">0</strong></div>
-                    <div class="info-chip">🔄 الدورة: <strong id="cycleInfo">0/4</strong></div>
-                    <div class="info-chip">⏳ المتبقي: <strong id="remainingChip">25 د</strong></div>
-                </div>
-            </div>
-        </section>
-
-        <section class="view" id="view-tasks">
-            <div class="page-header"><h2>✅ المهام</h2><p>نظّم مهامك</p></div>
-            <div class="task-input-wrap">
-                <input type="text" class="task-input" id="taskInput" placeholder="أضف مهمة جديدة..." maxlength="100">
-                <select class="task-select" id="taskPriority"><option value="high">🔴 عالية</option><option value="medium" selected>🟡 متوسطة</option><option value="low">🟢 منخفضة</option></select>
-                <button class="btn-add" onclick="addTask()">+ إضافة</button>
-            </div>
-            <div class="filter-tabs">
-                <button class="filter-btn active" data-filter="all">الكل</button>
-                <button class="filter-btn" data-filter="active">قيد التنفيذ</button>
-                <button class="filter-btn" data-filter="completed">مكتملة</button>
-            </div>
-            <div class="task-list" id="taskList"></div>
-        </section>
-
-        <section class="view" id="view-calendar">
-            <div class="page-header"><h2>📅 التقويم الذكي</h2><p>يُضبط تلقائياً حسب صفك</p></div>
-            <div class="calendar-info" id="calendarInfo"></div>
-            <div class="calendar-setup" id="calendarSetup">
-                <h3>🎯 موادك</h3>
-                <p>أدخل أسماء المواد</p>
-                <div id="subjectsInputArea"></div>
-            </div>
-            <div id="calendarContent" style="display:none">
-                <div class="calendar-stats" id="calendarStats"></div>
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
-                    <h3 style="font-weight:800">📖 جدولك</h3>
-                    <button class="btn-add" onclick="resetCalendar()" style="padding:9px 18px;font-size:12px">🔄 إعادة</button>
-                </div>
-                <div class="calendar-grid" id="calendarGrid"></div>
-            </div>
-        </section>
-
-        <section class="view" id="view-flashcards">
-            <div class="page-header"><h2>🗂️ البطاقات</h2><p>بطاقات للمراجعة</p></div>
-            <div class="fc-add">
-                <input type="text" class="fc-input" id="fcFront" placeholder="السؤال">
-                <input type="text" class="fc-input" id="fcBack" placeholder="الجواب">
-                <button class="btn-add" onclick="addFlashcard()">+ إضافة</button>
-            </div>
-            <div class="fc-grid" id="fcGrid"></div>
-        </section>
-
-        <section class="view" id="view-stats">
-            <div class="page-header"><h2>📊 الإحصائيات</h2><p>تابع تقدمك</p></div>
-            <div class="stats-grid">
-                <div class="stat-card"><div class="stat-icon blue">⏰</div><div class="stat-info"><h3 id="statTotalMin">0</h3><p>دقيقة إجمالية</p></div></div>
-                <div class="stat-card"><div class="stat-icon orange">🎯</div><div class="stat-info"><h3 id="statTotalSessions">0</h3><p>جلسة تركيز</p></div></div>
-                <div class="stat-card"><div class="stat-icon green">🏆</div><div class="stat-info"><h3 id="statTotalCh">0</h3><p>تحدي</p></div></div>
-                <div class="stat-card"><div class="stat-icon purple">📈</div><div class="stat-info"><h3 id="statAvgMin">0</h3><p>متوسط يومي</p></div></div>
-            </div>
-            <div class="card" style="margin-bottom:18px"><div class="section-head"><h3>📅 آخر 7 أيام</h3></div><div class="chart-container" id="weekChart"></div></div>
-        </section>
-
-        <section class="view" id="view-subscription">
-            <div class="pro-hero"><div style="position:relative;z-index:1"><h2>⭐ مذاكر PRO</h2><p>افتح كل المميزات</p></div></div>
-            <div id="subscriptionStatus"></div>
-            <div class="whatsapp-note">
-                <div class="wa-icon">💬</div>
-                <div>بعد اختيار الخطة، سيتم تحويلك لـ<strong>واتساب</strong> — بعد الدفع تستلم <strong>كود التفعيل</strong></div>
-            </div>
-            <div class="plans-grid" id="plansGrid"></div>
-        </section>
-
-        <section class="view" id="view-procode">
-            <div class="page-header"><h2>🔑 كود التفعيل</h2><p>أدخل الكود لتفعيل PRO</p></div>
-            <div class="procode-hero">
-                <h2>🔑 تفعيل PRO</h2>
-                <p>بعد إتمام الدفع عبر واتساب<br>ستستلم كود التفعيل — أدخله هنا</p>
-            </div>
-            <div class="procode-box">
-                <div id="procodeStatus"></div>
-                <div class="procode-input-wrap">
-                    <input type="text" class="procode-input" id="procodeInput" placeholder="MUDHAKIR-M-XXXXXX" maxlength="25">
-                    <span class="procode-input-icon">🔑</span>
-                </div>
-                <button class="procode-btn" onclick="activateWithCode()">✨ تفعيل الكود</button>
-                <div class="procode-help">
-                    <h4>📋 كيف تحصل على الكود؟</h4>
-                    <ol>
-                        <li>اذهب لصفحة <strong>الاشتراك PRO</strong></li>
-                        <li>اختر الخطة (شهري/سنوي)</li>
-                        <li>سيتم تحويلك لواتساب — أرسل الرسالة</li>
-                        <li>ادفع عبر فودافون كاش / InstaPay</li>
-                        <li>ستستلم <strong>كود التفعيل</strong></li>
-                        <li>أدخل الكود هنا لتفعيل PRO</li>
-                    </ol>
-                </div>
-            </div>
-        </section>
-
-        <section class="view" id="view-settings">
-            <div class="page-header"><h2>⚙️ الإعدادات</h2><p>خصّص التطبيق</p></div>
-            <div class="card">
-                <div class="setting-row"><div class="setting-info"><h4>👤 بياناتي</h4><p id="settingsProfileInfo">-</p></div><button class="btn-add" onclick="editProfile()" style="padding:9px 18px;font-size:12px">تعديل</button></div>
-                <div class="setting-row"><div class="setting-info"><h4>🌙 الوضع الليلي</h4><p>مريح للعين</p></div><button class="toggle" id="themeToggle" onclick="toggleTheme()"></button></div>
-                <div class="setting-row"><div class="setting-info"><h4>🔊 الأصوات</h4><p>عند انتهاء المؤقت</p></div><button class="toggle on" id="soundToggle" onclick="toggleSound()"></button></div>
-                <div class="setting-row"><div class="setting-info"><h4>🎯 مدة التركيز (د)</h4><p>افتراضي</p></div><input type="number" class="num-input" id="focusInput" min="1" max="120" value="25" onchange="updateSetting('focus',this.value)"></div>
-                <div class="setting-row"><div class="setting-info"><h4>☕ راحة قصيرة (د)</h4><p>بين الجلسات</p></div><input type="number" class="num-input" id="shortInput" min="1" max="30" value="5" onchange="updateSetting('short',this.value)"></div>
-                <div class="setting-row"><div class="setting-info"><h4>🌴 راحة طويلة (د)</h4><p>بعد دورة</p></div><input type="number" class="num-input" id="longInput" min="1" max="60" value="15" onchange="updateSetting('long',this.value)"></div>
-                <div class="setting-row"><div class="setting-info"><h4>🗑️ حذف البيانات</h4><p>بدون الملف الشخصي والاشتراك</p></div><button class="btn-danger" onclick="resetAll()">حذف</button></div>
-            </div>
-        </section>
-    </main>
-</div>
-
-<button class="wa-float" onclick="openWhatsApp()">💬</button>
-
-<div class="offline-gate" id="offlineGate">
-    <div class="offline-content">
-        <div class="offline-icon">📴</div>
-        <h2>أنت غير متصل</h2>
-        <p>الوضع المجاني يتطلب اتصالاً.<br>اشترك في <strong>PRO</strong> للعمل دون اتصال.</p>
-        <button class="pro-cta" onclick="goToPro()">⭐ اشترك في PRO</button>
-    </div>
-</div>
-
-<div class="toast" id="toast"></div>
-
-<script>
-// ============ CONSTANTS ============
-const WHATSAPP_NUMBER = '201112447886';
-
-// 🔑 100 كود تفعيل (50 شهري + 50 سنوي) - هذه هي الأكواد الصحيحة
-const VALID_MONTHLY_CODES = [
-'MUDHAKIR-M-K7N2X9','MUDHAKIR-M-P3Q8R5','MUDHAKIR-M-T6V4W2','MUDHAKIR-M-Z8Y5B3','MUDHAKIR-M-C2D7E9',
-'MUDHAKIR-M-F4G9H1','MUDHAKIR-M-J5K3L8','MUDHAKIR-M-M7N4P2','MUDHAKIR-M-Q9R6S1','MUDHAKIR-M-U2V8W5',
-'MUDHAKIR-M-X3Y7Z6','MUDHAKIR-M-A5B9C2','MUDHAKIR-M-D6E2F8','MUDHAKIR-M-G8H4J1','MUDHAKIR-M-K9L5M3',
-'MUDHAKIR-M-N2P6Q4','MUDHAKIR-M-R3S7T5','MUDHAKIR-M-U5V9W8','MUDHAKIR-M-X6Y2Z4','MUDHAKIR-M-B8C3D6',
-'MUDHAKIR-M-E9F5G2','MUDHAKIR-M-H2J7K9','MUDHAKIR-M-L3M8N5','MUDHAKIR-M-P5Q2R7','MUDHAKIR-M-S6T9U3',
-'MUDHAKIR-M-V8W4X1','MUDHAKIR-M-Y9Z6A2','MUDHAKIR-M-C2D8E5','MUDHAKIR-M-F3G9H7','MUDHAKIR-M-J5K2L8',
-'MUDHAKIR-M-M6N3P9','MUDHAKIR-M-Q7R5S2','MUDHAKIR-M-T9U6V3','MUDHAKIR-M-W2X8Y5','MUDHAKIR-M-Z3A9B6',
-'MUDHAKIR-M-C5D7E1','MUDHAKIR-M-F6G2H4','MUDHAKIR-M-J8K4L9','MUDHAKIR-M-M9N5P6','MUDHAKIR-M-Q2R3S8',
-'MUDHAKIR-M-T4U8V2','MUDHAKIR-M-W5X7Y3','MUDHAKIR-M-Z6A9B5','MUDHAKIR-M-C8D2E7','MUDHAKIR-M-F9G3H4',
-'MUDHAKIR-M-J2K7L5','MUDHAKIR-M-M4N9P8','MUDHAKIR-M-Q5R6S3','MUDHAKIR-M-T7U2V9','MUDHAKIR-M-W8X4Y5'
-];
-const VALID_YEARLY_CODES = [
-'MUDHAKIR-Y-Z9A6B2','MUDHAKIR-Y-C3D8E4','MUDHAKIR-Y-F5G2H7','MUDHAKIR-Y-J6K9L1','MUDHAKIR-Y-M8N4P5',
-'MUDHAKIR-Y-Q9R3S7','MUDHAKIR-Y-T2U6V8','MUDHAKIR-Y-W3X9Y4','MUDHAKIR-Y-Z5A2B8','MUDHAKIR-Y-C6D7E1',
-'MUDHAKIR-Y-F8G5H3','MUDHAKIR-Y-J9K2L4','MUDHAKIR-Y-M2N8P6','MUDHAKIR-Y-Q3R5S9','MUDHAKIR-Y-T5U4V1',
-'MUDHAKIR-Y-W6X7Y2','MUDHAKIR-Y-Z8A3B9','MUDHAKIR-Y-C9D4E5','MUDHAKIR-Y-F2G6H8','MUDHAKIR-Y-J3K8L7',
-'MUDHAKIR-Y-M5N2P4','MUDHAKIR-Y-Q6R9S1','MUDHAKIR-Y-T8U3V5','MUDHAKIR-Y-W9X5Y7','MUDHAKIR-Y-Z2A7B4',
-'MUDHAKIR-Y-C3D9E6','MUDHAKIR-Y-F5G4H2','MUDHAKIR-Y-J6K2L9','MUDHAKIR-Y-M8N7P3','MUDHAKIR-Y-Q9R5S8',
-'MUDHAKIR-Y-T2U9V6','MUDHAKIR-Y-W3X4Y1','MUDHAKIR-Y-Z5A8B7','MUDHAKIR-Y-C6D3E2','MUDHAKIR-Y-F8G9H5',
-'MUDHAKIR-Y-J9K4L3','MUDHAKIR-Y-M2N6P8','MUDHAKIR-Y-Q3R7S5','MUDHAKIR-Y-T5U2V9','MUDHAKIR-Y-W6X8Y4',
-'MUDHAKIR-Y-Z7A5B3','MUDHAKIR-Y-C9D2E7','MUDHAKIR-Y-F2G8H6','MUDHAKIR-Y-J4K3L9','MUDHAKIR-Y-M5N9P2',
-'MUDHAKIR-Y-Q7R4S6','MUDHAKIR-Y-T8U5V3','MUDHAKIR-Y-W9X2Y8','MUDHAKIR-Y-Z3A7B5','MUDHAKIR-Y-C4D9E1'
-];
-const ALL_CODES = [...VALID_MONTHLY_CODES, ...VALID_YEARLY_CODES];
-
-// صفوف دراسية بألوان وأيقونات
-const EDUCATION_LEVELS = [
-    { id:'p4', name:'الرابع الابتدائي', subjects:5, stage:'ابتدائي', color1:'#fbbf24', color2:'#f59e0b', icon:'📗' },
-    { id:'p5', name:'الخامس الابتدائي', subjects:5, stage:'ابتدائي', color1:'#f59e0b', color2:'#ea580c', icon:'📘' },
-    { id:'p6', name:'السادس الابتدائي', subjects:5, stage:'ابتدائي', color1:'#f97316', color2:'#dc2626', icon:'📙' },
-    { id:'p7', name:'الأول الإعدادي', subjects:5, stage:'إعدادي', color1:'#10b981', color2:'#059669', icon:'🎯' },
-    { id:'p8', name:'الثاني الإعدادي', subjects:5, stage:'إعدادي', color1:'#059669', color2:'#047857', icon:'⭐' },
-    { id:'p9', name:'الثالث الإعدادي', subjects:5, stage:'إعدادي', color1:'#047857', color2:'#065f46', icon:'🏆' },
-    { id:'s1', name:'الأول الثانوي', subjects:9, stage:'ثانوي', color1:'#6366f1', color2:'#4f46e5', icon:'💎' },
-    { id:'s2', name:'الثاني الثانوي', subjects:4, stage:'ثانوي', color1:'#ec4899', color2:'#db2777', icon:'🔥' },
-    { id:'s3', name:'الثالث الثانوي', subjects:2, stage:'ثانوي', color1:'#8b5cf6', color2:'#7c3aed', icon:'👑' }
-];
-
-const PLANS = {
-    monthly: { id:'monthly', name:'شهري', days:30, price:79, period:'شهر', icon:'🌙', desc:'مثالي للتجربة' },
-    yearly: { id:'yearly', name:'سنوي', days:365, price:599, period:'سنة', icon:'👑', desc:'وفر 41%', featured:true, savings:'وفر 349 ج' }
-};
-
-const TITLES = [
-    { min:0, name:'مبتدئ', icon:'🌱', desc:'بداية الرحلة' },
-    { min:100, name:'متعلّم', icon:'📖', desc:'خطوات أولى' },
-    { min:300, name:'متوسط', icon:'⭐', desc:'في الطريق' },
-    { min:600, name:'متقدم', icon:'🎯', desc:'أداء مميز' },
-    { min:1000, name:'محترف', icon:'💎', desc:'مستوى عالي' },
-    { min:2000, name:'خبير', icon:'👑', desc:'إتقان' },
-    { min:4000, name:'أسطورة', icon:'🔥', desc:'لا يضاهيك أحد' }
-];
-
-const SHIELDS = [
-    { id:'first_step', icon:'🥉', name:'أول خطوة', desc:'أول تحدي', check:s=>s.challengesCompleted>=1 },
-    { id:'week_warrior', icon:'🥈', name:'محارب', desc:'7 تحديات', check:s=>s.challengesCompleted>=7 },
-    { id:'month_master', icon:'🥇', name:'سيد الشهر', desc:'30 تحدي', check:s=>s.challengesCompleted>=30 },
-    { id:'century', icon:'🏅', name:'المئوية', desc:'100 تحدي', check:s=>s.challengesCompleted>=100 },
-    { id:'all_ch', icon:'🏆', name:'بطل', desc:'200 تحدي', check:s=>s.challengesCompleted>=200 },
-    { id:'purity_week', icon:'🛡️', name:'درع النقاء', desc:'تحدي العفة', check:s=>s.noFapCompleted },
-    { id:'streak_3', icon:'🔥', name:'3 أيام', desc:'متتالية', check:s=>s.streak>=3 },
-    { id:'streak_7', icon:'🌟', name:'أسبوع', desc:'كامل', check:s=>s.streak>=7 },
-    { id:'streak_30', icon:'💪', name:'شهر', desc:'كامل', check:s=>s.streak>=30 },
-    { id:'pro_member', icon:'👑', name:'PRO', desc:'عضو', check:s=>s.isPro },
-    { id:'points_100', icon:'⭐', name:'100 نقطة', desc:'جمع', check:s=>s.points>=100 },
-    { id:'points_500', icon:'💎', name:'500 نقطة', desc:'جمع', check:s=>s.points>=500 },
-    { id:'first_task', icon:'✅', name:'منظّم', desc:'أول مهمة', check:s=>s.tasksDone>=1 },
-    { id:'ten_tasks', icon:'📋', name:'منجز', desc:'10 مهام', check:s=>s.tasksDone>=10 },
-    { id:'first_fc', icon:'🗂️', name:'متعلّم', desc:'أول بطاقة', check:s=>s.fcCount>=1 },
-    { id:'calendar_made', icon:'📅', name:'منظم', desc:'تقويم', check:s=>s.calendarMade },
-    { id:'timer_first', icon:'⏱️', name:'تركيز', desc:'أول جلسة', check:s=>s.totalSessions>=1 },
-    { id:'exam_master', icon:'📸', name:'ممتحِن', desc:'أول امتحان', check:s=>s.examsCount>=1 },
-    { id:'exam_passer', icon:'🎓', name:'ناجح', desc:'اجتز امتحان', check:s=>s.examsPassed>=1 },
-    { id:'perfect_score', icon:'💯', name:'درجة كاملة', desc:'100% في امتحان', check:s=>s.perfectScore }
-];
-
-// 200 تحدي
-const CHALLENGES_DATA = ['📚 اقرأ 20 صفحة','✏️ حل 10 مسائل رياضيات','📝 راجع ملاحظاتك','🧠 احفظ 5 كلمات','📖 اقرأ درساً','✍️ اكتب ملخصاً','🎯 جلسة بومودورو','💡 اشرح لغيرك','🔍 ابحث عن معلومة','📊 حل امتحان سابق','🌟 راجع بطاقاتك','⏰ ذاكر 45 دقيقة','🤔 اسأل سؤالاً','📓 اكتب 3 فوائد','🎓 راجع درساً قديماً','📝 حل 5 مسائل كيمياء','🧪 اقرأ تجربة','🌍 احفظ 3 عواصم','📐 حل مسألة هندسة','🔬 راجع أحياء','🎨 اكتب تعبير','📰 اقرأ خبراً','💻 تعلم مفهوم','🎵 احفظ قصيدة','🏛️ راجع تاريخ','🗺️ تعلم مواقع','🧮 حساب ذهني','📖 اقرأ رواية','✏️ حل تمارين','🔄 راجع درساً','📚 اقرأ 30 صفحة','🎯 حل 20 مسألة','📝 ملخص شامل','🧠 10 كلمات','📖 اشرح لصديق','💡 اكتشف خطأ','🎓 ذاكر 90 دقيقة','📊 امتحان كامل','🔍 أصعب درس','📚 كتاب قصير','✍️ 200 كلمة','🧪 تجربة علمية','🌐 موضوع معقد','📐 مسائل صعبة','🎯 3 دروس','📖 سورة قصيرة','🔬 بحث علمي','🧮 رياضيات','✏️ واجباتك','📚 رتب مكتبك','🚭 لا تدخين','📵 لا سوشيال','☕ لا قهوة','🍔 لا وجبات سريعة','🎮 لا ألعاب','📱 وقت شاشة','🚫 لا خروج','🕐 استيقظ مبكراً','🥤 لا غازية','💰 لا شراء','🛌 نم مبكراً','📞 لا ترد','🚶 امشِ','🍽️ لا أكل بين الوجبات','💧 8 أكواب','⏰ لا تأخر','🎧 بودكاست','📴 أغلق الهاتف','🥗 لا حلويات','🏃 تمرين','🚫 لا شكوى','😤 لا غضب','🙊 لا غيبة','💬 لا كذب','🤐 لا جدال','📵 لا يوتيوب','🚫 لا إنستجرام','🎬 لا نتفليكس','📱 لا تيك توك','🚫 لا فيسبوك','🎮 لا موبايل','📵 لا هاتف ليلاً','🌙 لا سهر','⏰ لا غفوة','🍫 لا شوكولاتة','🥤 لا عصائر','🍟 لا بطاطس','🍕 لا بيتزا','☕ لا نسكافيه','🚬 لا تدخين','💪 20 ضغط','🏃 اركض','🚶 5000 خطوة','💧 2 لتر','🧘 تأمل','😴 8 ساعات','🥗 وجبة صحية','🍎 فاكهة','🧴 عناية','🦷 نظّف أسنانك','🚴 دراجة','🏋️ جيم','🧘‍♂️ يوغا','🥗 لا سكر','💪 30 بطن','🏊 اسبح','🍵 شاي أعشاب','🌞 شمس','🥜 مكسرات','🍳 اطبخ','🚶 10000 خطوة','🏃 20 دقيقة','💪 30 ضغط','🚴 30 دقيقة','🧘 15 دقيقة','🥗 نباتي','🍎 سناك','💧 3 لتر','😴 قيلولة','🥗 لا سريع','🚶 30 دقيقة','🧘 تنفس','💪 إطالة','🥗 فطور','🍵 أخضر','🚴 جلسة','🏊 ماء','🥗 سلطة','🍎 تفاحة','💧 ماء قبل الأكل','🕌 الصلوات','📖 صفحة قرآن','🤲 ادعُ','📿 100 ذكر','🤲 للوالدين','📖 جزء','🕌 قيام','🤲 لصديق','☪️ صيام','🕌 الفجر','📿 استغفار','🤲 صلاة','📖 آية','🤲 للمرضى','📖 تدبر','🕌 سنن','🤲 10 نعم','📿 تسبيح','🕌 مسجد','📖 تفسير','🤲 للأمة','📿 ذكر أثناء المشي','🕌 تبسم','🤲 عافية','📖 ختم','📖 تطوير','🎯 أهداف','✅ راجع','📝 امتنان','😊 ابتسم','🤝 ساعد','🎁 صدقة','📞 اتصل','💌 رسالة','🌱 ازرع','🧹 نظّف','📚 رتب','🎯 هدف أسبوع','📅 جدول','📖 سيرة','🎓 مهارة','✍️ 5 أفكار','🎨 ارسم','🎵 أغنية','🌟 نقاط قوة','📞 صديق','🎁 هدية','🤝 اعتذر','💬 اسأل','🤗 عناق','🌿 طبيعة','🎨 إبداع','📚 مكتبة','🎁 اصنع','📝 يوميات','🧩 لغز','🚀 مشروع','📊 عادات','🎯 خطة','✍️ مقال','🎓 علّم','🤝 تطوع','💡 فكرة','🏆 إنجاز','🌟 تجاوز','🧹 نظّف','📦 رتب','🍽️ اطبخ','📞 قريب','🎉 احتفل'];
-
-const QUOTES = [
-    "النجاح ليس صدفة 💪","كل دقيقة تقربك لحلمك 🎯","ابدأ وستأتي الأفكار ✨",
-    "العلم نور 📚","التركيز سر الإنجاز ⏱️","التعب اليوم راحة غداً 💎",
-    "أنت أقوى 🔥","خطوة كل يوم 👣","اعمل بصمت 🤫",
-    "كل بطل مبتدئ 🏆","التفوق اختيار ⭐","مذاكرة اليوم نجاح الغد 🎓"
-];
-
-// ============ STATE ============
-const DEFAULT_STATE = {
-    profile:{ name:'', phone:'', educationId:'', country:'', joinedAt:null },
-    theme:'light', soundOn:true, points:0, streak:0, lastStudyDate:null, studyLog:{},
-    tasks:[], flashcards:[], settings:{focus:25,short:5,long:15,longEvery:4}, cycleCount:0,
-    sessionsToday:0, sessionsDate:null, achievements:[], quoteDate:null, quoteIndex:0, taskFilter:'all',
-    subscription:{active:false,plan:null,startDate:null,endDate:null,history:[]},
-    calendar:{subjects:[],weekPlan:null,lastGenerated:null},
-    challenges:{ completed:[] },
-    nofap:{ active:false, startDate:null, checkIns:[], lastCheckIn:null, completed:false, history:[] },
-    usedCodes:[],
-    exams:[],
-    examResults:[]
-};
-
-let state = loadState();
-let timer = { mode:'focus', timeLeft:25*60, totalTime:25*60, running:false, interval:null };
-let currentExamDraft = null;
-let currentTakingExam = null;
-let currentExamAnswers = {};
-const CIRCUMFERENCE = 2 * Math.PI * 90;
-
-function loadState(){
-    try{
-        const s = localStorage.getItem('mudhakir_pro_v4');
-        if(s){
-            const p = JSON.parse(s);
-            return {...DEFAULT_STATE,...p,
-                profile:{...DEFAULT_STATE.profile,...(p.profile||{})},
-                settings:{...DEFAULT_STATE.settings,...(p.settings||{})},
-                subscription:{...DEFAULT_STATE.subscription,...(p.subscription||{})},
-                calendar:{...DEFAULT_STATE.calendar,...(p.calendar||{})},
-                challenges:{...DEFAULT_STATE.challenges,...(p.challenges||{})},
-                nofap:{...DEFAULT_STATE.nofap,...(p.nofap||{})}
-            };
-        }
-    }catch(e){}
-    return JSON.parse(JSON.stringify(DEFAULT_STATE));
-}
-function saveState(){ try{ localStorage.setItem('mudhakir_pro_v4', JSON.stringify(state)) }catch(e){} }
-function todayStr(){ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}` }
-function uuid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,8) }
-function todayMin(){ return state.studyLog[todayStr()]||0 }
-function totalMin(){ return Object.values(state.studyLog).reduce((a,b)=>a+b,0) }
-function todaySessions(){ return state.sessionsDate===todayStr()?state.sessionsToday:0 }
-function getLevel(){ return Math.floor(state.points/100)+1 }
-function getProg(){ return state.points%100 }
-function esc(s){ const d=document.createElement('div'); d.textContent=s; return d.innerHTML }
-function addPoints(p){ state.points+=p; saveState(); renderLevel() }
-
-// ============ GRADE GRID RENDER ============
-let selectedGrade = '';
-
-function renderGradeGrid(){
-    const grid = document.getElementById('gradeGrid');
-    if(!grid) return;
-    const stages = ['ابتدائي','إعدادي','ثانوي'];
-    let html = '';
-    stages.forEach(stage=>{
-        html += `<div class="grade-stage">${stage === 'ابتدائي'?'🏫':stage === 'إعدادي'?'📚':'🎓'} ${stage}</div>`;
-        EDUCATION_LEVELS.filter(e=>e.stage === stage).forEach(e=>{
-            const sel = selectedGrade === e.id ? 'selected' : '';
-            html += `
-                <div class="grade-card ${sel}" data-grade="${e.id}" 
-                     style="background:linear-gradient(135deg,${e.color1},${e.color2})"
-                     onclick="selectGrade('${e.id}')">
-                    <div class="grade-icon">${e.icon}</div>
-                    <div class="grade-name">${e.name}</div>
-                    <div class="grade-subjects">${e.subjects} مواد</div>
-                </div>
-            `;
-        });
-    });
-    grid.innerHTML = html;
-}
-
-function selectGrade(id){
-    selectedGrade = id;
-    renderGradeGrid();
-}
-
-// ============ ONBOARDING ============
-function completeOnboarding(){
-    const name = document.getElementById('obName').value.trim();
-    const phone = document.getElementById('obPhone').value.trim();
-    const country = document.getElementById('obCountry').value;
-
-    if(!name || name.length < 2){ showToast('اكتب اسمك','⚠️'); return }
-    if(!phone || phone.length < 8){ showToast('اكتب رقم صحيح','⚠️'); return }
-    if(!selectedGrade){ showToast('اختر صفك','⚠️'); return }
-    if(!country){ showToast('اختر دولتك','⚠️'); return }
-
-    state.profile = { name, phone, educationId: selectedGrade, country, joinedAt: Date.now() };
-    saveState();
-    document.getElementById('onboarding').classList.remove('show');
-    init();
-    showToast(`🎉 أهلاً ${name}!`, '👋');
-}
-
-function editProfile(){
-    document.getElementById('obName').value = state.profile.name;
-    document.getElementById('obPhone').value = state.profile.phone;
-    document.getElementById('obCountry').value = state.profile.country;
-    selectedGrade = state.profile.educationId;
-    renderGradeGrid();
-    document.getElementById('onboarding').classList.add('show');
-}
-
-function getEducationInfo(){ return EDUCATION_LEVELS.find(e => e.id === state.profile.educationId) || { subjects:5, name:'غير محدد', stage:'', icon:'📚' } }
-
-// ============ WHATSAPP ============
-function openWhatsApp(msg){
-    const m = msg || 'السلام عليكم،\nأريد الاستفسار عن مذاكر PRO 👋';
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(m)}`, '_blank');
-}
-
-function contactPlan(planId){
-    const plan = PLANS[planId];
-    if(!plan) return;
-    const p = state.profile;
-    const subtotal = plan.price;
-    const tax = Math.round(subtotal * 0.15 * 100) / 100;
-    const total = Math.round((subtotal + tax) * 100) / 100;
-    const msg = `السلام عليكم 🌟
-
-أريد الاشتراك في *مذاكر PRO* ⭐
-
-👤 بياناتي:
-• الاسم: ${p.name}
-• الهاتف: ${p.phone}
-• الصف: ${getEducationInfo().name}
-• الدولة: ${p.country}
-
-📦 الخطة: ${plan.icon} ${plan.name} - ${plan.period}
-💰 الإجمالي: ${total} ج.م
-
-📱 أرجو إرسال تفاصيل الدفع وكود التفعيل 🙏`;
-    openWhatsApp(msg);
-    showToast('جاري التحويل لواتساب...','💬');
-}
-
-// ============ SUBSCRIPTION ============
-function isPro(){
-    if(!state.subscription?.active || !state.subscription.endDate) return false;
-    if(new Date() > new Date(state.subscription.endDate)){ state.subscription.active = false; saveState(); return false }
-    return true;
-}
-
-function subInfo(){
-    const s = state.subscription;
-    if(!s.endDate) return {active:false};
-    const daysLeft = Math.max(0, Math.ceil((new Date(s.endDate)-new Date())/(1000*60*60*24)));
-    return { ...s, daysLeft, isActive: s.active && daysLeft > 0, planInfo: s.plan ? PLANS[s.plan] : null };
-}
-
-function activatePro(planId, days){
-    const plan = PLANS[planId];
-    const start = new Date();
-    const end = new Date();
-    end.setDate(end.getDate() + (days || plan.days));
-    const old = state.subscription;
-    if(old.active && old.endDate){
-        state.subscription.history = old.history || [];
-        state.subscription.history.push({plan:old.plan,startDate:old.startDate,endDate:old.endDate,status:'cancelled'});
-    }
-    state.subscription = { active:true, plan:planId, startDate:start.toISOString(), endDate:end.toISOString(), history:state.subscription.history||[] };
-    saveState();
-    checkAchievements();
-    updateModeBanner();
-    renderSubscription();
-}
-
-// ============ CODE ACTIVATION ============
-function activateWithCode(){
-    const input = document.getElementById('procodeInput');
-    const code = input.value.trim().toUpperCase();
-    const statusEl = document.getElementById('procodeStatus');
-
-    if(!code){
-        statusEl.className = 'procode-status error';
-        statusEl.textContent = '⚠️ اكتب الكود';
-        return;
-    }
-
-    if(state.usedCodes.includes(code)){
-        statusEl.className = 'procode-status error';
-        statusEl.textContent = '❌ هذا الكود مستخدم بالفعل';
-        return;
-    }
-
-    let planId = null;
-    if(VALID_MONTHLY_CODES.includes(code)) planId = 'monthly';
-    else if(VALID_YEARLY_CODES.includes(code)) planId = 'yearly';
-
-    if(!planId){
-        statusEl.className = 'procode-status error';
-        statusEl.textContent = '❌ كود غير صحيح — تأكد من الصيغة';
-        return;
-    }
-
-    const days = planId === 'monthly' ? 30 : 365;
-    activatePro(planId, days);
-    state.usedCodes.push(code);
-    saveState();
-
-    statusEl.className = 'procode-status success';
-    statusEl.textContent = `✅ تم تفعيل ${PLANS[planId].name} — متبقي ${days} يوم`;
-
-    input.value = '';
-    showToast(`🎉 تم تفعيل PRO - ${PLANS[planId].name}`, '👑');
-    checkAchievements();
-}
-
-// ============ MODE BANNER ============
-function updateModeBanner(){
-    const banner = document.getElementById('modeBanner');
-    const online = navigator.onLine;
-    const pro = isPro();
-    const sub = subInfo();
-    banner.className = 'mode-banner';
-
-    if(!online && !pro){
-        banner.classList.add('offline-warn');
-        banner.innerHTML = '<span>📴 غير متصل — اشترك في PRO</span><button onclick="goToPro()">⭐ اشترك</button>';
-        showOfflineGate();
-        return;
-    }
-    hideOfflineGate();
-    if(pro && sub.isActive){
-        banner.classList.add('pro');
-        banner.innerHTML = `<span class="pro-tag">👑 PRO</span><span>متبقي ${sub.daysLeft} يوم (${sub.planInfo?.name})</span><button onclick="switchView('subscription')">إدارة</button>`;
-    } else if(sub.endDate && !sub.isActive){
-        banner.classList.add('expired');
-        banner.innerHTML = '<span>⏰ انتهى اشتراكك</span><button onclick="goToPro()">🔄 جدّد</button>';
-    } else {
-        banner.classList.add('free');
-        banner.innerHTML = '<span>🎁 الوضع المجاني</span><button onclick="goToPro()">⭐ ترقية</button>';
-    }
-}
-
-function showOfflineGate(){ document.getElementById('offlineGate').classList.add('show') }
-function hideOfflineGate(){ document.getElementById('offlineGate').classList.remove('show') }
-function goToPro(){ switchView('subscription'); hideOfflineGate() }
-
-window.addEventListener('online', updateModeBanner);
-window.addEventListener('offline', updateModeBanner);
-
-// ============ TOAST / SOUND ============
-function showToast(msg, icon='✨'){
-    const t = document.getElementById('toast');
-    t.innerHTML = `<span>${icon}</span><span>${msg}</span>`;
-    t.classList.add('show');
-    clearTimeout(t._timer);
-    t._timer = setTimeout(()=>t.classList.remove('show'), 2800);
-}
-
-function playSound(){
-    if(!state.soundOn) return;
-    try{
-        const ctx = new (window.AudioContext||window.webkitAudioContext)();
-        [523.25,659.25,783.99,1046.5].forEach((f,i)=>{
-            setTimeout(()=>{
-                const o=ctx.createOscillator(), g=ctx.createGain();
-                o.connect(g); g.connect(ctx.destination);
-                o.frequency.value=f; o.type='sine';
-                g.gain.setValueAtTime(.25,ctx.currentTime);
-                g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.5);
-                o.start(); o.stop(ctx.currentTime+.5);
-            }, i*140);
-        });
-    }catch(e){}
-}
-
-// ============ LEVEL ============
-function renderLevel(){
-    const lvl = getLevel(), prog = getProg();
-    const setT = (id,v)=>{ const el=document.getElementById(id); if(el) el.textContent=v };
-    setT('levelCircle',lvl); setT('levelNum',lvl); setT('levelXp',prog); setT('mobileLevel',lvl);
-    const f = document.getElementById('xpFill');
-    if(f) f.style.width = prog + '%';
-}
-
-// ============ VIEW SWITCH ============
-function switchView(v){
-    document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
-    document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));
-    const t = document.getElementById('view-'+v);
-    const n = document.querySelector(`.nav-item[data-view="${v}"]`);
-    if(t) t.classList.add('active');
-    if(n) n.classList.add('active');
-    closeSidebar();
-
-    if(v==='dashboard') renderDashboard();
-    if(v==='challenges') renderChallenges();
-    if(v==='nofap') renderNoFap();
-    if(v==='shields') renderShields();
-    if(v==='exams') renderExams();
-    if(v==='tasks') renderTasks();
-    if(v==='flashcards') renderFlashcards();
-    if(v==='stats') renderStats();
-    if(v==='timer') renderTimer();
-    if(v==='settings') renderSettings();
-    if(v==='subscription') renderSubscription();
-    if(v==='procode') renderProCode();
-    if(v==='calendar') renderCalendar();
-    window.scrollTo({top:0, behavior:'smooth'});
-}
-document.querySelectorAll('.nav-item').forEach(n => n.addEventListener('click', ()=>switchView(n.dataset.view)));
-
-function toggleSidebar(){
-    document.getElementById('sidebar').classList.toggle('open');
-    document.getElementById('overlay').classList.toggle('show');
-}
-function closeSidebar(){
-    document.getElementById('sidebar').classList.remove('open');
-    document.getElementById('overlay').classList.remove('show');
-}
-document.getElementById('menuBtn')?.addEventListener('click', toggleSidebar);
-
-// ============ QUOTE / TITLE ============
-function getGreeting(){
-    const h = new Date().getHours();
-    if(h<12) return 'صباح الخير 🌅';
-    if(h<17) return 'مساء النور ☀️';
-    if(h<21) return 'مساء الخير 🌆';
-    return 'سهرة موفقة 🌙';
-}
-function getDailyQuote(){
-    const t = todayStr();
-    if(state.quoteDate !== t){ state.quoteDate=t; state.quoteIndex=Math.floor(Math.random()*QUOTES.length); saveState() }
-    return QUOTES[state.quoteIndex % QUOTES.length];
-}
-function getCurrentTitle(){
-    let t = TITLES[0];
-    for(const title of TITLES){ if(state.points >= title.min) t = title; else break }
-    return t;
-}
-
-// ============ DASHBOARD ============
-function renderDashboard(){
-    const p = state.profile;
-    const edu = getEducationInfo();
-    const title = getCurrentTitle();
-    const profileCard = document.getElementById('profileCard');
-    if(profileCard){
-        profileCard.innerHTML = `
-            <div class="profile-avatar">👤</div>
-            <div class="profile-info">
-                <h2>${esc(p.name)}</h2>
-                <div class="profile-meta">
-                    <span>🎓 ${edu.name}</span>
-                    <span>🌍 ${p.country}</span>
-                </div>
-                <div class="title-badge">${title.icon} ${title.name}</div>
-            </div>
-        `;
-    }
-    document.getElementById('greeting').textContent = getGreeting() + ' ' + p.name;
-    document.getElementById('dailyQuote').textContent = getDailyQuote();
-    document.getElementById('statTodayMin').textContent = todayMin();
-    document.getElementById('statStreak').textContent = state.streak;
-    document.getElementById('statChallenges').textContent = state.challenges.completed.length;
-    document.getElementById('statPoints').textContent = state.points;
-
-    const prev = document.getElementById('taskPreview');
-    const tasks = state.tasks.filter(t=>!t.done).slice(0,4);
-    if(tasks.length===0 && state.tasks.length===0){
-        prev.innerHTML = '<div class="empty-mini">لا توجد مهام<br><button class="see-all" onclick="switchView(\'tasks\')">أضف ←</button></div>';
-    } else if(tasks.length===0){
-        prev.innerHTML = '<div class="empty-mini">🎉 أكملت كل مهامك!</div>';
-    } else {
-        prev.innerHTML = tasks.map(t=>`<div class="task-preview-item"><div class="task-check" onclick="toggleTask('${t.id}')"></div><span>${esc(t.text)}</span></div>`).join('');
-    }
-
-    const ep = document.getElementById('examPreview');
-    if(ep){
-        if(state.exams.length === 0){
-            ep.innerHTML = '<div class="empty-mini">لا توجد امتحانات<br><button class="see-all" onclick="switchView(\'exams\')">أضف ←</button></div>';
-        } else {
-            ep.innerHTML = state.exams.slice(0,3).map(e => {
-                const result = state.examResults.find(r=>r.examId===e.id);
-                return `<div class="task-preview-item"><span style="font-size:20px">📝</span><div style="flex:1"><div style="font-weight:700;font-size:13px">${esc(e.title)}</div><div style="font-size:10px;color:var(--text-light)">${e.questions.length} أسئلة${result?` • النتيجة: ${result.score}/${result.total}`:''}</div></div></div>`;
-            }).join('');
-        }
-    }
-    renderLevel();
-}
-
-// ============ CHALLENGES ============
-function getTodayChallengeIndex(){
-    const dayNum = Math.floor(Date.now()/(1000*60*60*24));
-    return dayNum % CHALLENGES_DATA.length;
-}
-function getChallengeForDate(date){
-    const dayNum = Math.floor(date.getTime()/(1000*60*60*24));
-    return dayNum % CHALLENGES_DATA.length;
-}
-function isDateChallengeCompleted(dateStr){
-    return state.challenges.completed.some(c=>c.date===dateStr);
-}
-function isTodayChallengeCompleted(){ return isDateChallengeCompleted(todayStr()) }
-
-function completeTodayChallenge(){
-    if(isTodayChallengeCompleted()){ showToast('أكملت التحدي بالفعل','✅'); return }
-    state.challenges.completed.push({ date:todayStr(), index:getTodayChallengeIndex() });
-    addPoints(15);
-    saveState();
-    renderChallenges();
-    renderDashboard();
-    checkAchievements();
-    playSound();
-    showToast('🎉 أكملت التحدي! +15 نقطة','🏆');
-}
-
-function renderChallenges(){
-    const idx = getTodayChallengeIndex();
-    const done = isTodayChallengeCompleted();
-    const tc = document.getElementById('todayChallenge');
-    if(tc){
-        tc.className = 'today-challenge' + (done?' done':'');
-        tc.innerHTML = `
-            <div class="tc-content">
-                <div class="tc-label">🎯 تحدي اليوم ${done?'✓':''}</div>
-                <h3>${esc(CHALLENGES_DATA[idx])}</h3>
-                <p>${done?'أحسنت! عُد غداً':'أكمل لتكسب 15 نقطة'}</p>
-                <button class="tc-btn" onclick="completeTodayChallenge()" ${done?'disabled':''}>${done?'✅ تم':'🏆 أكملت'}</button>
-            </div>
-        `;
-    }
-    const completedCount = state.challenges.completed.length;
-    document.getElementById('completedCount').textContent = completedCount;
-    document.getElementById('challengesProgressBar').style.width = (completedCount/200*100) + '%';
-
-    const list = document.getElementById('challengesList');
-    if(!list) return;
-    let html = '';
-    const today = new Date();
-    for(let offset = -6; offset <= 7; offset++){
-        const d = new Date(today);
-        d.setDate(d.getDate() + offset);
-        const dateStr = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-        const cidx = getChallengeForDate(d);
-        const isT = offset === 0;
-        const isPast = offset < 0;
-        const completed = isDateChallengeCompleted(dateStr);
-        const missed = isPast && !completed;
-        let status = '⏳', cls = '';
-        if(completed){ status='✅'; cls='completed' }
-        else if(missed){ status='❌'; cls='missed' }
-        else if(isT){ status='🎯'; cls='today' }
-        else if(offset > 0){ status='🔒' }
-        const dayName = ['أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'][d.getDay()];
-        html += `<div class="challenge-item ${cls}"><div class="challenge-day-num"><small>${dayName.slice(0,3)}</small><strong>${d.getDate()}/${d.getMonth()+1}</strong></div><div class="challenge-text">${esc(CHALLENGES_DATA[cidx])}</div><div class="challenge-status">${status}</div></div>`;
-    }
-    list.innerHTML = html;
-}
-
-// ============ NOFAP ============
-function startNoFap(){
-    if(state.nofap.active){ showToast('التحدي نشط','⚠️'); return }
-    if(!confirm('هل تبدأ تحدي العفة 7 أيام؟')) return;
-    state.nofap = { active:true, startDate:todayStr(), checkIns:[], lastCheckIn:null, completed:false, history:state.nofap.history || [] };
-    saveState();
-    renderNoFap();
-    showToast('🌟 بدأ التحدي!','🛡️');
-}
-function checkInNoFap(){
-    if(!state.nofap.active){ showToast('ابدأ التحدي أولاً','⚠️'); return }
-    const today = todayStr();
-    if(state.nofap.lastCheckIn === today){ showToast('سجلت اليوم بالفعل','✅'); return }
-    state.nofap.checkIns.push(today);
-    state.nofap.lastCheckIn = today;
-    if(state.nofap.checkIns.length >= 7){
-        state.nofap.completed = true;
-        state.nofap.active = false;
-        addPoints(100);
-        showToast('🏆 مبروك! أكملت التحدي! +100','🛡️');
-        playSound();
-    } else {
-        addPoints(10);
-        showToast(`💪 يوم ${state.nofap.checkIns.length}/7 +10 نقاط`,'✅');
-    }
-    saveState();
-    renderNoFap();
-    checkAchievements();
-}
-function relapseNoFap(){
-    if(!state.nofap.active){ return }
-    if(!confirm('انتكست؟ لا تحزن، أعد المحاولة.')) return;
-    state.nofap.history.push({ start:state.nofap.startDate, end:todayStr(), days:state.nofap.checkIns.length, completed:false });
-    state.nofap = { active:false, startDate:null, checkIns:[], lastCheckIn:null, completed:state.nofap.completed, history:state.nofap.history };
-    saveState();
-    renderNoFap();
-    showToast('💪 ابدأ من جديد','🔄');
-}
-function resetNoFap(){
-    if(!confirm('إعادة تعيين؟')) return;
-    state.nofap = { active:false, startDate:null, checkIns:[], lastCheckIn:null, completed:false, history:state.nofap.history||[] };
-    saveState();
-    renderNoFap();
-}
-function renderNoFap(){
-    const nf = state.nofap;
-    const tracker = document.getElementById('nofapTracker');
-    if(!tracker) return;
-    const totalDays = nf.checkIns.length;
-    const today = todayStr();
-    const canCheckIn = nf.active && nf.lastCheckIn !== today;
-    let daysHTML = '';
-    for(let i=1; i<=7; i++){
-        let cls = 'future';
-        if(i <= totalDays) cls = 'done';
-        else if(nf.active && i === totalDays + 1 && canCheckIn) cls = 'today';
-        daysHTML += `<div class="nofap-day ${cls}">${i<=totalDays?'✓':i}</div>`;
-    }
-    let actionsHTML = '';
-    if(nf.completed){
-        actionsHTML = `<button class="nofap-btn secondary" onclick="startNoFap()">🔄 ابدأ تحدي جديد</button>`;
-    } else if(nf.active){
-        actionsHTML = `
-            <button class="nofap-btn primary" onclick="checkInNoFap()" ${canCheckIn?'':'disabled'}>${canCheckIn?'✅ أكملت اليوم':'✓ سجلت اليوم'}</button>
-            <button class="nofap-btn danger" onclick="relapseNoFap()">😔 انتكست</button>
-            <button class="nofap-btn secondary" onclick="resetNoFap()">🔄 إعادة</button>
-        `;
-    } else {
-        actionsHTML = `<button class="nofap-btn primary" onclick="startNoFap()">🛡️ ابدأ التحدي</button>`;
-    }
-    tracker.className = 'nofap-tracker' + (nf.completed?' completed':'');
-    tracker.innerHTML = `
-        <div class="nofap-days">${daysHTML}</div>
-        <div class="nofap-progress-text">${nf.active || nf.completed ? `أكملت <strong>${totalDays}</strong> من 7 أيام` : 'لم تبدأ بعد'}</div>
-        <div class="nofap-actions">${actionsHTML}</div>
-    `;
-}
-
-// ============ SHIELDS ============
-function renderShields(){
-    const title = getCurrentTitle();
-    const nextTitle = TITLES.find(t=>t.min > state.points);
-    const currentCard = document.getElementById('currentTitleCard');
-    if(currentCard){
-        currentCard.innerHTML = `
-            <div class="card" style="margin-bottom:18px;text-align:center;background:linear-gradient(135deg,rgba(245,158,11,.1),rgba(217,119,6,.1));border:2px solid var(--accent)">
-                <div style="font-size:64px;margin-bottom:8px">${title.icon}</div>
-                <h3 style="font-size:24px;font-weight:900;margin-bottom:4px">${title.name}</h3>
-                <p style="color:var(--text-light);font-size:13px;margin-bottom:12px">${title.desc}</p>
-                <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:13px;font-weight:700">
-                    <span>⭐ ${state.points} نقطة</span>
-                    ${nextTitle ? `<span>التالي: ${nextTitle.icon} ${nextTitle.name} (${nextTitle.min})</span>` : '<span>🎉 أعلى لقب!</span>'}
-                </div>
-            </div>
-        `;
-    }
-    const tg = document.getElementById('titlesGrid');
-    if(tg){
-        tg.innerHTML = TITLES.map(t=>{
-            const isCurrent = t.name === title.name;
-            const isLocked = state.points < t.min;
-            return `<div class="title-card ${isCurrent?'current':''} ${isLocked?'locked':''}">
-                <div class="title-icon">${isCurrent?t.icon:(isLocked?'🔒':t.icon)}</div>
-                <h4>${t.name}</h4>
-                <p>${t.desc}</p>
-                <div class="title-req">${t.min} نقطة</div>
-            </div>`;
-        }).join('');
-    }
-    const sg = document.getElementById('shieldsGrid');
-    if(sg){
-        sg.innerHTML = SHIELDS.map(s=>{
-            const unlocked = state.achievements.includes(s.id);
-            return `<div class="shield-card ${unlocked?'unlocked':'locked'}">
-                <div class="shield-ico">${unlocked?s.icon:'🔒'}</div>
-                <h4>${s.name}</h4>
-                <p>${s.desc}</p>
-            </div>`;
-        }).join('');
-    }
-}
-
-function getStats(){
-    return {
-        challengesCompleted: state.challenges.completed.length,
-        noFapCompleted: state.nofap.completed,
-        streak: state.streak,
-        isPro: isPro(),
-        points: state.points,
-        tasksDone: state.tasks.filter(t=>t.done).length,
-        fcCount: state.flashcards.length,
-        calendarMade: !!state.calendar.weekPlan,
-        totalSessions: Math.floor(totalMin()/state.settings.focus),
-        examsCount: state.exams.length,
-        examsPassed: state.examResults.filter(r=>r.score/r.total >= 0.5).length,
-        perfectScore: state.examResults.some(r=>r.score === r.total && r.total > 0)
-    };
-}
-
-function checkAchievements(){
-    const stats = getStats();
-    let newly = [];
-    SHIELDS.forEach(s=>{
-        if(!state.achievements.includes(s.id) && s.check(stats)){
-            state.achievements.push(s.id);
-            newly.push(s);
-        }
-    });
-    if(newly.length > 0){
-        saveState();
-        newly.forEach((s,i)=>setTimeout(()=>showToast(`درع جديد: ${s.name} ${s.icon}`, '🎉'), i*700));
-        playSound();
-    }
-}
-
-// ============ EXAMS ============
-function renderExams(){
-    renderExamList();
-}
-
-function handleExamPhoto(event){
-    const file = event.target.files[0];
-    if(!file) return;
-
-    if(!isPro()){
-        showToast('ميزة الامتحانات للمشتركين PRO فقط','⭐');
-        goToPro();
-        return;
-    }
-
-    if(typeof Tesseract === 'undefined'){
-        showToast('مكتبة OCR غير محملة — تحقق من الإنترنت','⚠️');
-        return;
-    }
-
-    const reader = new FileReader();
-    reader.onload = (e) => {
-        const imageData = e.target.result;
-        processExamImage(file, imageData);
-    };
-    reader.readAsDataURL(file);
-}
-
-async function processExamImage(file, imageData){
-    const progressEl = document.getElementById('examProgress');
-    const barEl = document.getElementById('examProgressBar');
-    const pctEl = document.getElementById('examProgressPct');
-    progressEl.classList.add('show');
-    barEl.style.width = '0%';
-    pctEl.textContent = '0%';
-
-    try{
-        const worker = await Tesseract.createWorker('ara+eng', 1, {
-            logger: m => {
-                if(m.status === 'recognizing text'){
-                    const pct = Math.round((m.progress || 0) * 100);
-                    barEl.style.width = pct + '%';
-                    pctEl.textContent = pct + '%';
-                }
-            }
-        });
-        const { data: { text } } = await worker.recognize(file);
-        await worker.terminate();
-
-        progressEl.classList.remove('show');
-        showExamCreator(text, imageData);
-        showToast('✅ تم استخراج النص!','📝');
-    } catch(err){
-        console.error(err);
-        progressEl.classList.remove('show');
-        showToast('فشل استخراج النص — جرّب صورة أوضح','⚠️');
-    }
-}
-
-function showExamCreator(text, imageData){
-    currentExamDraft = {
-        id: uuid(),
-        title: '',
-        image: imageData,
-        extractedText: text,
-        questions: [
-            { q:'', options:['','','',''], answer:0 }
-        ]
-    };
-    renderExamCreator();
-}
-
-function renderExamCreator(){
-    const area = document.getElementById('examCreatorArea');
-    if(!area || !currentExamDraft) return;
-    const draft = currentExamDraft;
-
-    area.innerHTML = `
-        <div class="card" style="margin-bottom:16px">
-            <div class="section-head"><h3>📝 إنشاء الامتحان</h3><button class="see-all" onclick="cancelExamDraft()">إلغاء ✕</button></div>
-            ${draft.image ? `<img src="${draft.image}" class="exam-image-preview" alt="صفحة الدرس">` : ''}
-            <div class="ob-field" style="margin-bottom:12px">
-                <label>عنوان الامتحان</label>
-                <input type="text" id="examTitleInput" placeholder="مثال: امتحان الفصل الأول" value="${esc(draft.title)}" oninput="currentExamDraft.title = this.value">
-            </div>
-            <div class="extracted-text">
-                <h4>📄 النص المستخرج (عدّله لو فيه أخطاء)</h4>
-                <textarea oninput="currentExamDraft.extractedText = this.value">${esc(draft.extractedText)}</textarea>
-            </div>
-            <h4 style="font-size:14px;font-weight:800;margin-bottom:10px">❓ الأسئلة (${draft.questions.length})</h4>
-            <div id="examQuestionsList"></div>
-            <button class="btn-add" onclick="addExamQuestion()" style="width:100%;margin-top:8px">+ إضافة سؤال</button>
-            <button class="procode-btn" onclick="saveExamDraft()" style="margin-top:12px">💾 حفظ الامتحان</button>
-        </div>
-    `;
-    renderExamQuestions();
-}
-
-function renderExamQuestions(){
-    const list = document.getElementById('examQuestionsList');
-    if(!list || !currentExamDraft) return;
-    const draft = currentExamDraft;
-    list.innerHTML = draft.questions.map((q, qi) => `
-        <div class="exam-question-item">
-            <div class="q-header">
-                <span class="q-num">سؤال ${qi+1}</span>
-                ${draft.questions.length > 1 ? `<button class="q-remove" onclick="removeExamQuestion(${qi})">✕</button>` : ''}
-            </div>
-            <input type="text" class="q-input" placeholder="نص السؤال" value="${esc(q.q)}" oninput="updateQuestionText(${qi}, this.value)">
-            <div style="font-size:11px;color:var(--text-light);font-weight:700;margin-bottom:5px">الإجابات (اختر الصحيحة):</div>
-            ${q.options.map((opt, oi) => `
-                <div class="option-row">
-                    <input type="radio" class="correct-radio" name="correct_${qi}" ${q.answer===oi?'checked':''} onchange="updateQuestionAnswer(${qi}, ${oi})">
-                    <input type="text" placeholder="الإجابة ${oi+1}" value="${esc(opt)}" oninput="updateQuestionOption(${qi}, ${oi}, this.value)">
-                </div>
-            `).join('')}
-        </div>
-    `).join('');
-}
-
-function addExamQuestion(){
-    currentExamDraft.questions.push({ q:'', options:['','','',''], answer:0 });
-    renderExamCreator();
-}
-
-function removeExamQuestion(idx){
-    currentExamDraft.questions.splice(idx, 1);
-    renderExamCreator();
-}
-
-function updateQuestionText(qi, val){
-    currentExamDraft.questions[qi].q = val;
-}
-function updateQuestionOption(qi, oi, val){
-    currentExamDraft.questions[qi].options[oi] = val;
-}
-function updateQuestionAnswer(qi, oi){
-    currentExamDraft.questions[qi].answer = oi;
-}
-
-function saveExamDraft(){
-    const d = currentExamDraft;
-    if(!d.title.trim()){ showToast('اكتب عنوان الامتحان','⚠️'); return }
-    const validQuestions = d.questions.filter(q => q.q.trim() && q.options.every(o=>o.trim()));
-    if(validQuestions.length === 0){ showToast('أضف سؤال واحد على الأقل','⚠️'); return }
-    const exam = {
-        id: d.id,
-        title: d.title,
-        image: d.image,
-        extractedText: d.extractedText,
-        questions: validQuestions,
-        createdAt: Date.now()
-    };
-    state.exams.push(exam);
-    saveState();
-    currentExamDraft = null;
-    document.getElementById('examCreatorArea').innerHTML = '';
-    renderExamList();
-    checkAchievements();
-    showToast('✅ تم حفظ الامتحان!','📝');
-}
-
-function cancelExamDraft(){
-    if(!confirm('إلغاء إنشاء الامتحان؟')) return;
-    currentExamDraft = null;
-    document.getElementById('examCreatorArea').innerHTML = '';
-}
-
-function renderExamList(){
-    const area = document.getElementById('examListArea');
-    if(!area) return;
-    if(state.exams.length === 0){
-        area.innerHTML = '';
-        return;
-    }
-    area.innerHTML = `
-        <div class="card">
-            <div class="section-head"><h3>📚 امتحاناتك (${state.exams.length})</h3></div>
-            ${state.exams.map(exam => {
-                const result = state.examResults.find(r=>r.examId===exam.id);
-                return `<div class="exam-card">
-                    <div class="exam-card-info">
-                        <h4>${esc(exam.title)}</h4>
-                        <p>${exam.questions.length} أسئلة ${result?` • آخر نتيجة: ${result.score}/${result.total}`:''}</p>
-                    </div>
-                    <div class="exam-card-actions">
-                        <button class="icon-btn primary" onclick="startExam('${exam.id}')" title="ابدأ">▶️</button>
-                        <button class="icon-btn danger" onclick="deleteExam('${exam.id}')" title="حذف">🗑️</button>
-                    </div>
-                </div>`;
-            }).join('')}
-        </div>
-    `;
-}
-
-function deleteExam(id){
-    if(!confirm('حذف الامتحان؟')) return;
-    state.exams = state.exams.filter(e=>e.id !== id);
-    state.examResults = state.examResults.filter(r=>r.examId !== id);
-    saveState();
-    renderExamList();
-    renderDashboard();
-}
-
-function startExam(examId){
-    const exam = state.exams.find(e=>e.id === examId);
-    if(!exam) return;
-    currentTakingExam = exam;
-    currentExamAnswers = {};
-    renderExamTaking();
-}
-
-function renderExamTaking(){
-    const area = document.getElementById('examCreatorArea');
-    const exam = currentTakingExam;
-    if(!area || !exam) return;
-    area.innerHTML = `
-        <div class="card" style="margin-bottom:16px">
-            <div class="section-head"><h3>📝 ${esc(exam.title)}</h3><button class="see-all" onclick="cancelExamTaking()">إلغاء ✕</button></div>
-            <div class="exam-take" id="examTakeBody">
-                ${exam.questions.map((q, qi) => `
-                    <div class="question-block">
-                        <h4>${qi+1}. ${esc(q.q)}</h4>
-                        ${q.options.map((opt, oi) => `
-                            <button class="answer-btn" data-q="${qi}" data-a="${oi}" onclick="selectAnswer(${qi}, ${oi}, this)">${esc(opt)}</button>
-                        `).join('')}
-                    </div>
-                `).join('')}
-            </div>
-            <button class="procode-btn" onclick="submitExam()">✅ إنهاء الامتحان وعرض النتيجة</button>
-        </div>
-    `;
-}
-
-function selectAnswer(qi, oi, btn){
-    currentExamAnswers[qi] = oi;
-    document.querySelectorAll(`.answer-btn[data-q="${qi}"]`).forEach(b=>b.classList.remove('selected'));
-    btn.classList.add('selected');
-}
-
-function submitExam(){
-    const exam = currentTakingExam;
-    if(!exam) return;
-    let correct = 0;
-    exam.questions.forEach((q, qi)=>{
-        if(currentExamAnswers[qi] === q.answer) correct++;
-    });
-    const total = exam.questions.length;
-    const pct = Math.round(correct/total*100);
-
-    state.examResults.push({ examId:exam.id, score:correct, total, date:Date.now(), pct });
-    addPoints(correct * 5);
-    saveState();
-    checkAchievements();
-
-    const area = document.getElementById('examCreatorArea');
-    area.innerHTML = `
-        <div class="exam-result-card">
-            <h2>${pct}%</h2>
-            <p>أجبت ${correct} من ${total} بشكل صحيح</p>
-            <p style="margin-top:8px;font-size:14px;opacity:.9">${pct >= 80 ? '🎉 ممتاز!' : pct >= 50 ? '👍 جيد، استمر' : '💪 تحتاج مراجعة'}</p>
-        </div>
-        <button class="btn-add" onclick="cancelExamTaking()" style="width:100%;margin-top:12px">🔙 العودة</button>
-    `;
-    currentTakingExam = null;
-    currentExamAnswers = {};
-    renderExamList();
-}
-
-function cancelExamTaking(){
-    currentTakingExam = null;
-    currentExamAnswers = {};
-    document.getElementById('examCreatorArea').innerHTML = '';
-    renderExamList();
-}
-
-// ============ TIMER ============
-function getModeDuration(m){
-    if(m==='focus') return state.settings.focus*60;
-    if(m==='short') return state.settings.short*60;
-    return state.settings.long*60;
-}
-function getModeLabel(m){ return m==='focus'?'تركيز':m==='short'?'راحة قصيرة':'راحة طويلة' }
-
-function initTimer(mode='focus'){
-    pauseTimer();
-    timer.mode = mode;
-    timer.totalTime = getModeDuration(mode);
-    timer.timeLeft = timer.totalTime;
-    renderTimer();
-}
-function renderTimer(){
-    const m = Math.floor(timer.timeLeft/60), s = timer.timeLeft%60;
-    const te = document.getElementById('timerTime');
-    if(te) te.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-    const me = document.getElementById('timerMode');
-    if(me) me.textContent = getModeLabel(timer.mode);
-    const prog = timer.timeLeft/timer.totalTime;
-    const ring = document.getElementById('ringProgress');
-    if(ring){
-        ring.style.strokeDasharray = CIRCUMFERENCE;
-        ring.style.strokeDashoffset = CIRCUMFERENCE*(1-prog);
-    }
-    const sb = document.getElementById('startBtn');
-    if(sb) sb.textContent = timer.running?'⏸️':'▶️';
-    const rc = document.getElementById('remainingChip');
-    if(rc) rc.textContent = m + ' د';
-    const ts = document.getElementById('todaySessions');
-    if(ts) ts.textContent = todaySessions();
-    const ci = document.getElementById('cycleInfo');
-    if(ci) ci.textContent = `${state.cycleCount % state.settings.longEvery}/${state.settings.longEvery}`;
-    document.querySelectorAll('.mode-tab').forEach(t=>t.classList.toggle('active', t.dataset.mode === timer.mode));
-}
-function toggleTimer(){
-    if(timer.running){ pauseTimer(); return }
-    if(timer.timeLeft <= 0) initTimer(timer.mode);
-    if('Notification' in window && Notification.permission==='default') Notification.requestPermission();
-    timer.running = true;
-    timer.interval = setInterval(()=>{
-        timer.timeLeft--;
-        if(timer.timeLeft <= 0){ completeTimer(); return }
-        renderTimer();
-    }, 1000);
-    renderTimer();
-}
-function pauseTimer(){
-    timer.running = false;
-    if(timer.interval) clearInterval(timer.interval);
-    timer.interval = null;
-    renderTimer();
-}
-function resetTimer(){ pauseTimer(); timer.timeLeft = timer.totalTime; renderTimer() }
-function skipTimer(){ pauseTimer(); if(timer.mode==='focus') nextMode(); else initTimer('focus') }
-function addStudyMinutes(mins){
-    const t = todayStr();
-    state.studyLog[t] = (state.studyLog[t]||0) + mins;
-    if(state.lastStudyDate !== t){
-        const y = new Date(); y.setDate(y.getDate()-1);
-        const ys = `${y.getFullYear()}-${String(y.getMonth()+1).padStart(2,'0')}-${String(y.getDate()).padStart(2,'0')}`;
-        if(state.lastStudyDate === ys) state.streak++;
-        else state.streak = 1;
-        state.lastStudyDate = t;
-    }
-    if(state.sessionsDate !== t){ state.sessionsDate = t; state.sessionsToday = 0 }
-    state.sessionsToday++;
-    saveState();
-}
-function completeTimer(){
-    pauseTimer();
-    playSound();
-    if(timer.mode === 'focus'){
-        addStudyMinutes(state.settings.focus);
-        addPoints(10);
-        state.cycleCount++;
-        saveState();
-        showToast('جلسة مكتملة! +10','🎉');
-        checkAchievements();
-        nextMode();
-    } else {
-        showToast('انتهت الراحة!','☕');
-        initTimer('focus');
-    }
-    renderTimer();
-    renderDashboard();
-}
-function nextMode(){
-    if(state.cycleCount > 0 && state.cycleCount % state.settings.longEvery === 0) initTimer('long');
-    else initTimer('short');
-}
-document.querySelectorAll('.mode-tab').forEach(t => t.addEventListener('click', ()=>{
-    if(timer.running) pauseTimer();
-    initTimer(t.dataset.mode);
-}));
-
-// ============ TASKS ============
-function addTask(){
-    const inp = document.getElementById('taskInput');
-    const pr = document.getElementById('taskPriority').value;
-    const tx = inp.value.trim();
-    if(!tx){ showToast('اكتب نص المهمة','⚠️'); return }
-    state.tasks.push({ id:uuid(), text:tx, priority:pr, done:false, createdAt:Date.now() });
-    inp.value = '';
-    saveState();
-    renderTasks();
-    renderDashboard();
-    showToast('تمت الإضافة','✅');
-}
-function toggleTask(id){
-    const t = state.tasks.find(x=>x.id===id);
-    if(!t) return;
-    t.done = !t.done;
-    if(t.done){ addPoints(5); showToast('+5','🎉') }
-    saveState();
-    renderTasks();
-    renderDashboard();
-    checkAchievements();
-}
-function delTask(id){ state.tasks = state.tasks.filter(x=>x.id!==id); saveState(); renderTasks(); renderDashboard() }
-
-function renderTasks(){
-    const list = document.getElementById('taskList');
-    if(!list) return;
-    const f = state.taskFilter || 'all';
-    let ts = [...state.tasks];
-    if(f==='active') ts = ts.filter(t=>!t.done);
-    if(f==='completed') ts = ts.filter(t=>t.done);
-    const po = { high:0, medium:1, low:2 };
-    ts.sort((a,b)=>a.done!==b.done?a.done?1:-1:po[a.priority]-po[b.priority]);
-    if(ts.length===0){
-        list.innerHTML = '<div class="empty-state"><div class="icon">📝</div><h4>لا توجد مهام</h4></div>';
-        return;
-    }
-    list.innerHTML = ts.map(t=>`
-        <div class="task-item ${t.done?'done':''}">
-            <div class="task-priority priority-${t.priority}"></div>
-            <div class="task-check ${t.done?'done':''}" onclick="toggleTask('${t.id}')">${t.done?'✓':''}</div>
-            <div class="task-text">${esc(t.text)}</div>
-            <span class="task-badge badge-${t.priority}">${t.priority==='high'?'عالية':t.priority==='medium'?'متوسطة':'منخفضة'}</span>
-            <button class="task-del" onclick="delTask('${t.id}')">✕</button>
-        </div>
-    `).join('');
-}
-document.getElementById('taskInput')?.addEventListener('keypress', e=>{ if(e.key==='Enter') addTask() });
-document.querySelectorAll('.filter-btn').forEach(b=>{
-    b.addEventListener('click', ()=>{
-        document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active'));
-        b.classList.add('active');
-        state.taskFilter = b.dataset.filter;
-        renderTasks();
-    });
-});
-
-// ============ FLASHCARDS ============
-function addFlashcard(){
-    const f = document.getElementById('fcFront').value.trim();
-    const b = document.getElementById('fcBack').value.trim();
-    if(!f || !b){ showToast('املأ الوجهين','⚠️'); return }
-    state.flashcards.push({ id:uuid(), front:f, back:b });
-    document.getElementById('fcFront').value = '';
-    document.getElementById('fcBack').value = '';
-    saveState();
-    renderFlashcards();
-    checkAchievements();
-    showToast('تمت الإضافة','🗂️');
-}
-function delFlashcard(id){ state.flashcards = state.flashcards.filter(c=>c.id!==id); saveState(); renderFlashcards() }
-function flipCard(id){ document.querySelector(`[data-fc="${id}"]`)?.classList.toggle('flipped') }
-
-function renderFlashcards(){
-    const g = document.getElementById('fcGrid');
-    if(!g) return;
-    if(state.flashcards.length===0){
-        g.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="icon">🗂️</div><h4>لا توجد بطاقات</h4></div>';
-        return;
-    }
-    g.innerHTML = state.flashcards.map(c=>`
-        <div class="flashcard" data-fc="${c.id}" onclick="flipCard('${c.id}')">
-            <div class="fc-inner">
-                <div class="fc-face fc-front">
-                    <button class="fc-delete" onclick="event.stopPropagation();delFlashcard('${c.id}')">✕</button>
-                    <div>${esc(c.front)}</div>
-                    <div class="fc-hint">اضغط للقلب 🔄</div>
-                </div>
-                <div class="fc-face fc-back"><div>${esc(c.back)}</div></div>
-            </div>
-        </div>
-    `).join('');
-}
-document.getElementById('fcFront')?.addEventListener('keypress', e=>{ if(e.key==='Enter') document.getElementById('fcBack').focus() });
-document.getElementById('fcBack')?.addEventListener('keypress', e=>{ if(e.key==='Enter') addFlashcard() });
-
-// ============ STATS ============
-function renderStats(){
-    document.getElementById('statTotalMin').textContent = totalMin();
-    document.getElementById('statTotalSessions').textContent = Math.floor(totalMin()/state.settings.focus);
-    document.getElementById('statTotalCh').textContent = state.challenges.completed.length;
-    const days = Object.keys(state.studyLog).filter(d=>state.studyLog[d]>0);
-    document.getElementById('statAvgMin').textContent = days.length ? Math.round(totalMin()/days.length) : 0;
-    const c = document.getElementById('weekChart');
-    const dn = ['أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
-    const data = [];
-    for(let i=6; i>=0; i--){
-        const d = new Date();
-        d.setDate(d.getDate()-i);
-        const k = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-        data.push({ minutes:state.studyLog[k]||0, label:dn[d.getDay()] });
-    }
-    const max = Math.max(...data.map(x=>x.minutes), 60);
-    c.innerHTML = data.map(x=>`<div class="chart-bar-wrap"><div class="chart-value">${x.minutes>0?x.minutes+'د':''}</div><div class="chart-bar" style="height:${(x.minutes/max)*100}%"></div><div class="chart-label">${x.label}</div></div>`).join('');
-}
-
-// ============ CALENDAR ============
-function getSubjectsPerDay(){
-    const n = getEducationInfo().subjects;
-    return Math.min(3, n);
-}
-
-function renderCalendar(){
-    const edu = getEducationInfo();
-    const info = document.getElementById('calendarInfo');
-    if(info){
-        info.innerHTML = `<div class="cal-icon">🎓</div><div><div style="font-size:12px;color:var(--text-light);margin-bottom:2px">حسب صفك:</div><div>${edu.name} — ${edu.subjects} مواد (${getSubjectsPerDay()} لكل يوم)</div></div>`;
-    }
-    const setup = document.getElementById('calendarSetup');
-    const content = document.getElementById('calendarContent');
-    if(!setup || !content) return;
-    if(!state.calendar.weekPlan){
-        setup.style.display = 'block';
-        content.style.display = 'none';
-        const area = document.getElementById('subjectsInputArea');
-        const count = edu.subjects;
-        if(state.calendar.subjects.length !== count){
-            state.calendar.subjects = new Array(count).fill('');
-            saveState();
-        }
-        area.innerHTML = `
-            <div class="subjects-input-grid">
-                ${Array.from({length:count}, (_,i)=>`
-                    <div class="subject-input-wrap">
-                        <span class="subject-num">${i+1}</span>
-                        <input type="text" class="subject-input" data-idx="${i}" placeholder="المادة ${i+1}" value="${esc(state.calendar.subjects[i]||'')}" maxlength="40">
-                    </div>
-                `).join('')}
-            </div>
-            <button class="btn-add" onclick="generateWeekPlan()" style="padding:14px;font-size:15px;width:100%">🚀 إنشاء التقويم (${count} مواد)</button>
-        `;
-        area.querySelectorAll('.subject-input').forEach(inp=>{
-            inp.addEventListener('input', e=>{
-                const idx = parseInt(e.target.dataset.idx);
-                state.calendar.subjects[idx] = e.target.value;
-                saveState();
-            });
-        });
-        return;
-    }
-    setup.style.display = 'none';
-    content.style.display = 'block';
-    const week = state.calendar.weekPlan;
-    const today = new Date().getDay();
-    let total = 0, done = 0;
-    week.forEach(d=>d.subjects.forEach(s=>s.tasks.forEach(t=>{ total++; if(t.done) done++ })));
-    const pct = total>0 ? Math.round(done/total*100) : 0;
-    document.getElementById('calendarStats').innerHTML = `
-        <div class="cal-stat"><h4>${state.calendar.subjects.length}</h4><p>مادة</p></div>
-        <div class="cal-stat"><h4>${total}</h4><p>مهمة</p></div>
-        <div class="cal-stat"><h4>${done}</h4><p>مكتملة</p></div>
-        <div class="cal-stat"><h4>${pct}%</h4><p>إنجاز</p></div>
-    `;
-    const grid = document.getElementById('calendarGrid');
-    grid.innerHTML = week.map((day,dIdx)=>{
-        const isT = day.dayIndex === today;
-        const dayDone = day.subjects.every(s=>s.tasks.every(t=>t.done));
-        return `<div class="day-card ${isT?'today':''}">
-            <div class="day-header"><span class="day-name">${day.day}</span><span class="day-badge">${isT?'اليوم':dayDone?'✅':'قيد'}</span></div>
-            ${day.subjects.map((subj, sIdx)=>`
-                <div class="subject-block">
-                    <div class="subject-name">${esc(subj.name)}</div>
-                    ${subj.tasks.map((task, tIdx)=>`
-                        <div class="task-row ${task.done?'done':''}" onclick="toggleCalendarTask(${dIdx},${sIdx},${tIdx})">
-                            <div class="task-check ${task.done?'done':''}">${task.done?'✓':''}</div>
-                            <span class="task-icon">${task.icon}</span>
-                            <span class="task-label">${task.name}</span>
-                        </div>
-                    `).join('')}
-                </div>
-            `).join('')}
-        </div>`;
-    }).join('');
-}
-
-function generateWeekPlan(){
-    const subs = state.calendar.subjects.map(s=>s.trim());
-    const expectedN = getEducationInfo().subjects;
-    if(subs.length !== expectedN){ showToast(`صفك يتطلب ${expectedN} مواد`,'⚠️'); return }
-    const empty = subs.findIndex(s=>!s);
-    if(empty !== -1){
-        showToast(`املأ المادة ${empty+1}`,'⚠️');
-        document.querySelector(`.subject-input[data-idx="${empty}"]`)?.focus();
-        return;
-    }
-    const dayNames = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-    const taskTypes = [
-        { key:'solve', name:'حل تمارين', icon:'✏️' },
-        { key:'explain', name:'شرح الدرس', icon:'📖' },
-        { key:'review', name:'مراجعة', icon:'🔄' }
-    ];
-    const subjectsPerDay = getSubjectsPerDay();
-    const week = [];
-    for(let d=0; d<7; d++){
-        const daySubs = [];
-        if(d === 6){
-            daySubs.push({ id:uuid(), name:'مراجعة عامة', isReview:true, tasks: taskTypes.map(t=>({...t, done:false})) });
-        } else {
-            for(let s=0; s<subjectsPerDay; s++){
-                const idx = (d * subjectsPerDay + s) % subs.length;
-                daySubs.push({ id:uuid(), name:subs[idx], isReview:false, tasks: taskTypes.map(t=>({...t, done:false})) });
-            }
-        }
-        week.push({ day:dayNames[d], dayIndex:d, subjects:daySubs });
-    }
-    state.calendar.weekPlan = week;
-    state.calendar.lastGenerated = todayStr();
-    saveState();
-    checkAchievements();
-    renderCalendar();
-    showToast('🎉 تم إنشاء الجدول!','📅');
-}
-
-function toggleCalendarTask(d,s,t){
-    const task = state.calendar.weekPlan[d].subjects[s].tasks[t];
-    task.done = !task.done;
-    if(task.done) addPoints(3);
-    saveState();
-    renderCalendar();
-    renderDashboard();
-    checkAchievements();
-}
-
-function resetCalendar(){
-    if(confirm('إعادة إنشاء الجدول؟')){
-        state.calendar.weekPlan = null;
-        saveState();
-        renderCalendar();
-    }
-}
-
-// ============ SUBSCRIPTION UI ============
-function renderSubscription(){
-    const sub = subInfo();
-    const st = document.getElementById('subscriptionStatus');
-    const pg = document.getElementById('plansGrid');
-    if(sub.isActive){
-        st.innerHTML = `
-            <div class="status-card active">
-                <div class="status-icon">👑</div>
-                <div class="status-info">
-                    <h3>اشتراكك نشط ✅</h3>
-                    <p>أنت مستخدم PRO</p>
-                    <div class="pro-meta">
-                        <span>📦 ${sub.planInfo?.name}</span>
-                        <span>📅 ينتهي: ${new Date(sub.endDate).toLocaleDateString('ar-EG')}</span>
-                        <span>⏳ متبقي: ${sub.daysLeft} يوم</span>
-                    </div>
-                </div>
-            </div>
-        `;
-    } else if(sub.endDate){
-        st.innerHTML = `<div class="status-card expired"><div class="status-icon">⏰</div><div class="status-info"><h3>منتهي</h3><p>انتهى في ${new Date(sub.endDate).toLocaleDateString('ar-EG')}</p></div></div>`;
-    } else {
-        st.innerHTML = `<div class="status-card"><div class="status-icon">🎁</div><div class="status-info"><h3>الوضع المجاني</h3><p>يتطلب إنترنت</p></div></div>`;
-    }
-    pg.innerHTML = Object.values(PLANS).map(p=>`
-        <div class="plan-card ${p.featured?'featured':''}">
-            <div class="plan-icon">${p.icon}</div>
-            <div class="plan-name">${p.name}</div>
-            <div class="plan-desc">${p.desc}</div>
-            <div class="plan-price"><span class="currency">ج.م</span><span class="amount">${p.price}</span></div>
-            <div class="plan-period">لمدة ${p.period}</div>
-            ${p.savings?`<div class="plan-savings">${p.savings}</div>`:''}
-            <ul class="plan-features">
-                <li>وضع أوفلاين</li>
-                <li>تثبيت كتطبيق</li>
-                <li>امتحانات من الصور</li>
-                <li>بدون إعلانات</li>
-            </ul>
-            <button class="plan-btn" onclick="contactPlan('${p.id}')">💬 اشترك عبر واتساب</button>
-        </div>
-    `).join('');
-}
-
-function renderProCode(){
-    const st = document.getElementById('procodeStatus');
-    st.className = '';
-    st.innerHTML = '';
-    if(isPro()){
-        st.className = 'procode-status success';
-        st.textContent = `✅ لديك اشتراك PRO نشط — متبقي ${subInfo().daysLeft} يوم`;
-    }
-}
-
-// ============ SETTINGS ============
-function renderSettings(){
-    document.getElementById('themeToggle')?.classList.toggle('on', state.theme === 'dark');
-    document.getElementById('soundToggle')?.classList.toggle('on', state.soundOn);
-    document.getElementById('focusInput').value = state.settings.focus;
-    document.getElementById('shortInput').value = state.settings.short;
-    document.getElementById('longInput').value = state.settings.long;
-    const p = state.profile;
-    const edu = getEducationInfo();
-    document.getElementById('settingsProfileInfo').textContent = `${p.name} - ${edu.name} - ${p.country}`;
-}
-function toggleTheme(){
-    state.theme = state.theme === 'dark' ? 'light' : 'dark';
-    document.body.classList.toggle('dark', state.theme === 'dark');
-    saveState();
-    renderSettings();
-}
-function toggleSound(){ state.soundOn = !state.soundOn; saveState(); renderSettings() }
-function updateSetting(key,val){
-    const v = Math.max(1, Math.min(key==='focus'?120:key==='short'?30:60, parseInt(val)||1));
-    state.settings[key] = v;
-    saveState();
-    if(!timer.running && timer.mode === key) initTimer(key);
-}
-function resetAll(){
-    if(confirm('حذف البيانات (بدون الملف الشخصي والاشتراك)؟')){
-        const profile = state.profile;
-        const sub = state.subscription;
-        const usedCodes = state.usedCodes;
-        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-        state.profile = profile;
-        state.subscription = sub;
-        state.usedCodes = usedCodes;
-        saveState();
-        location.reload();
-    }
-}
-
-// ============ INIT ============
-function init(){
-    document.body.classList.toggle('dark', state.theme === 'dark');
-    renderGradeGrid();
-    renderLevel();
-    renderDashboard();
-    renderTasks();
-    renderFlashcards();
-    renderExams();
-    initTimer('focus');
-    renderTimer();
-    renderSubscription();
-    renderCalendar();
-    renderSettings();
-    updateModeBanner();
-    checkAchievements();
-    setInterval(updateModeBanner, 60000);
-}
-
-document.addEventListener('DOMContentLoaded', ()=>{
-    renderGradeGrid();
-    if(state.profile.name && state.profile.educationId && state.profile.country){
-        document.getElementById('onboarding').classList.remove('show');
-        init();
-    } else {
-        selectedGrade = '';
-        renderGradeGrid();
-    }
-});
-</script>
-</body>
-     </html>
+</html>
